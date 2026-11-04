@@ -41,7 +41,11 @@ export default function SearchPanel({
       {/* download links */}
       <div className="border-b p-4">
         <div className="space-y-2">
-          <Button asChild className="bg-primary/90 hover:bg-primary w-full backdrop-blur" title="Download PDF">
+          <Button
+            asChild
+            className="bg-primary-strong/90 hover:bg-primary-strong w-full backdrop-blur"
+            title="Download PDF"
+          >
             <a href={RESUME_FILE} download="Daniel Mamuza Resume.pdf">
               <Download className="h-4 w-4" />
               Download
@@ -62,7 +66,7 @@ export default function SearchPanel({
 
       {/* zoom */}
       <div className="border-b p-4">
-        <h3 className="mb-3 font-semibold">Zoom</h3>
+        <h2 className="mb-3 font-semibold">Zoom</h2>
         <div className="flex items-center gap-2">
           <Button
             onClick={zoomOut}
@@ -102,7 +106,7 @@ export default function SearchPanel({
 
       {/* search box */}
       <div className="border-b p-4">
-        <h3 className="mb-3 font-semibold">Search</h3>
+        <h2 className="mb-3 font-semibold">Search</h2>
         <div className="relative">
           <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2" />
           <Input
@@ -150,7 +154,7 @@ export default function SearchPanel({
                   }`}
                   onClick={() => goToSearchResult(index)}
                 >
-                  <div className="text-primary mb-2 text-xs font-semibold">
+                  <div className="text-primary-strong mb-2 text-xs font-semibold">
                     Result {index + 1} of {searchResults.length}
                   </div>
                   <div className="text-sm leading-relaxed">
@@ -166,7 +170,7 @@ export default function SearchPanel({
           </div>
         ) : (
           <div className="p-4 text-center">
-            <p className="text-muted-foreground/60 text-sm">Start typing to search...</p>
+            <p className="text-muted-foreground/80 text-sm">Start typing to search...</p>
           </div>
         )}
       </div>

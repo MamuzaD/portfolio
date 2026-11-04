@@ -40,7 +40,7 @@ const isPhone = (media: Media): media is Extract<Media, { type: "video" }> & { f
         <a
           href="/work"
           data-astro-prefetch
-          class="group hover:text-foreground inline-flex items-center gap-2 text-sm font-medium text-neutral-500 transition-colors md:text-base"
+          class="group hover:text-foreground inline-flex items-center gap-2 text-sm font-medium text-neutral-700 transition-colors md:text-base dark:text-neutral-400 dark:hover:text-foreground"
         >
           <span class="transition-transform group-hover:-translate-x-1">←</span>
           back to work
@@ -80,7 +80,7 @@ const isPhone = (media: Media): media is Extract<Media, { type: "video" }> & { f
         {/* Project Title & Caption (fixed) */}
         <div class="col-span-full h-fit md:sticky md:top-32 md:col-end-4">
           <h1 class="font-mono text-3xl font-light">{project.title}</h1>
-          <p class="mt-2 text-xl text-neutral-500">{project.caption}</p>
+          <p class="mt-2 text-xl text-neutral-700 dark:text-neutral-400">{project.caption}</p>
         </div>
 
         <div class="col-start-1 col-end-13 md:col-start-5 md:col-end-13 md:columns-2">
@@ -104,7 +104,7 @@ const isPhone = (media: Media): media is Extract<Media, { type: "video" }> & { f
 
         {project.duration && (
           <div class="col-start-1 col-end-7 md:col-start-5 md:col-end-8 md:mb-8">
-            <h3 class="mb-1 text-sm tracking-wider text-neutral-500 uppercase">Duration</h3>
+            <h2 class="mb-1 text-sm tracking-wider text-neutral-700 uppercase dark:text-neutral-400">Duration</h2>
             <p class="mt-1 text-base font-medium">
               {`${new Intl.DateTimeFormat("en-US", { month: "long" }).format(project.duration.start)} ${project.duration.start.getFullYear()}`}
               {project.duration.end === "Present"
@@ -117,7 +117,7 @@ const isPhone = (media: Media): media is Extract<Media, { type: "video" }> & { f
 
         {project.tags && (
           <div class="col-start-7 col-end-13 md:col-start-8 md:col-end-12 md:mb-8">
-            <h3 class="mb-1 text-sm tracking-wider text-neutral-500 uppercase">Tags</h3>
+            <h2 class="mb-1 text-sm tracking-wider text-neutral-700 uppercase dark:text-neutral-400">Tags</h2>
             <div class="flex flex-wrap items-center justify-start gap-1 text-base font-medium">
               {project.tags.map((tag) => (
                 <p class="rounded-full border px-2.5 py-1 text-sm transition-transform duration-300 ease-in-out hover:-translate-y-0.5">

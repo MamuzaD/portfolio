@@ -116,7 +116,7 @@ export default function Contact() {
       )}
       {copied && (
         <motion.span
-          className="saved text-primary text-sm font-semibold"
+          className="saved text-primary-strong text-sm font-semibold"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

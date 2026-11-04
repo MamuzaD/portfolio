@@ -12,13 +12,15 @@ import texts from "@/content/texts"
 ---
 
 <Layout title={texts.index.title} description={texts.index.description}>
-  <Welcome />
-  <div class="flex flex-col items-center justify-center gap-52 pb-40">
-    <About />
-    <Experience />
-    <RecentWork />
-    <Contact client:load />
-  </div>
+  <main>
+    <Welcome />
+    <div class="flex flex-col items-center justify-center gap-52 pb-40">
+      <About />
+      <Experience />
+      <RecentWork />
+      <Contact client:load />
+    </div>
+  </main>
 </Layout>
 
 <!-- here goes nothing -->

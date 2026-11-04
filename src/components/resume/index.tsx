@@ -262,7 +262,7 @@ export default function ResumeViewer() {
     return (
       <>
         {before}
-        <mark className="bg-primary/50 text-primary rounded px-1 py-0.5 font-semibold">{match}</mark>
+        <mark className="bg-primary/50 text-foreground rounded px-1 py-0.5 font-semibold">{match}</mark>
         {after}
       </>
     )

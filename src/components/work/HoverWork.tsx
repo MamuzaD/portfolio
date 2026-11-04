@@ -83,7 +83,7 @@ const HoverWork = ({ projects }: RecentWorkProps) => {
               </CardBody>
             </CardContainer>
           ) : (
-            <div className="animate-bounce rounded-lg p-4 text-center text-neutral-500 transition-transform duration-1500">
+            <div className="animate-bounce rounded-lg p-4 text-center text-neutral-600 transition-transform duration-1500 dark:text-neutral-400">
               hover over a project
               <ArrowRightCircle className="ml-2 inline-block size-5" />
             </div>
@@ -127,11 +127,11 @@ const HoverWork = ({ projects }: RecentWorkProps) => {
                       <h3 className="text-base font-medium text-neutral-950 transition-none md:text-lg dark:text-neutral-50">
                         {project.data.title}
                       </h3>
-                      <p className="text-sm text-neutral-500 md:text-base dark:text-neutral-600">
+                      <p className="text-sm text-neutral-700 md:text-base dark:text-neutral-400">
                         {project.data.caption}
                       </p>
                     </span>
-                    <p className="flex items-center text-sm text-neutral-500 dark:text-neutral-600">
+                    <p className="flex items-center text-sm text-neutral-700 dark:text-neutral-400">
                       <span className="transition-[transform_opacity] duration-200 md:group-hover:opacity-0">
                         {project.data.duration.start.toLocaleDateString("en-US", {
                           month: "short",
@@ -153,7 +153,7 @@ const HoverWork = ({ projects }: RecentWorkProps) => {
         imageSrc="/socials/work.jpg"
         side="bottom"
         sideOffset={25}
-        className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg px-4 py-2"
+        className="bg-primary-strong text-primary-foreground dark:text-primary-foreground hover:bg-primary-strong/90 relative z-50 rounded-lg px-4 py-2"
       >
         view all
       </LinkPreview>

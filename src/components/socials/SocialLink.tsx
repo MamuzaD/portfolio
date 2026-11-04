@@ -16,13 +16,19 @@ const cards = {
 type SocialLinkProps = {
   social: social
   children: React.ReactNode
+  "aria-label"?: string
 }
 
-export const SocialLink = ({ social, children }: SocialLinkProps) => {
+export const SocialLink = ({ social, children, "aria-label": ariaLabel }: SocialLinkProps) => {
   const Card = cards[social.card]
 
   return (
-    <LinkPreview url={social.href} target={social.name === "Resume" ? "" : "_blank"} preview={<Card />}>
+    <LinkPreview
+      url={social.href}
+      target={social.name === "Resume" ? "" : "_blank"}
+      preview={<Card />}
+      aria-label={ariaLabel}
+    >
       {children}
     </LinkPreview>
   )

@@ -49,7 +49,7 @@ function MeasureOverlay({ onComplete, growthScale }: { onComplete: () => void; g
         ))}
 
         <motion.span
-          className="text-primary absolute top-1/2 left-[18px] -translate-y-1/2 font-mono text-xs leading-none font-black tracking-tighter whitespace-nowrap"
+          className="text-primary-strong absolute top-1/2 left-[18px] -translate-y-1/2 font-mono text-xs leading-none font-black tracking-tighter whitespace-nowrap"
           initial={{ opacity: 0, x: -5 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.85, duration: 0.22, ease: "easeOut" }}

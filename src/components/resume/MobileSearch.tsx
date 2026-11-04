@@ -126,7 +126,7 @@ export default function MobileSearch({
                       }`}
                       onClick={() => goToSearchResult(index)}
                     >
-                      <div className="text-primary mb-2 text-xs font-semibold">
+                      <div className="text-primary-strong mb-2 text-xs font-semibold">
                         Result {index + 1} of {searchResults.length}
                       </div>
                       <div className="text-sm leading-relaxed">
@@ -143,7 +143,7 @@ export default function MobileSearch({
             </div>
           ) : (
             <div className="p-4 text-center">
-              <p className="text-muted-foreground/60 text-sm">Start typing to search...</p>
+              <p className="text-muted-foreground/80 text-sm">Start typing to search...</p>
             </div>
           )}
         </div>

@@ -21,6 +21,7 @@ type LinkPreviewProps = {
   height?: number
   quality?: number
   layout?: string
+  "aria-label"?: string
 } & (
   | { preview: React.ReactNode; isStatic?: never; imageSrc?: never }
   | { preview?: never; isStatic: true; imageSrc: string }
@@ -42,6 +43,7 @@ export const LinkPreview = ({
   alignOffset = 0,
   target = "_self",
   preview,
+  "aria-label": ariaLabel,
 }: LinkPreviewProps) => {
   let src = imageSrc
   if (!preview && !isStatic) {
@@ -84,7 +86,7 @@ export const LinkPreview = ({
     <>
       {isMounted && !preview ? (
         <div className="hidden">
-          <img src={src} width={width} height={height} alt="" />
+          <img src={src} width={width} height={height} className="object-cover" alt="" />
         </div>
       ) : null}
 
@@ -107,6 +109,7 @@ export const LinkPreview = ({
             className={cn("text-black dark:text-white", className)}
             target={target}
             href={url}
+            aria-label={ariaLabel}
           >
             {children}
           </HoverCardPrimitive.Trigger>
@@ -152,7 +155,7 @@ export const LinkPreview = ({
                       src={isStatic ? imageSrc : src}
                       width={width}
                       height={height}
-                      className="rounded-lg"
+                      className="rounded-lg object-cover"
                       alt="link preview"
                     />
                   </div>
@@ -167,7 +170,7 @@ export const LinkPreview = ({
                       src={isStatic ? imageSrc : src}
                       width={width}
                       height={height}
-                      className="rounded-lg"
+                      className="rounded-lg object-cover"
                       alt="link preview"
                     />
                   </a>

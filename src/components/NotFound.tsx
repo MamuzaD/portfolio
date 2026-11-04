@@ -32,7 +32,8 @@ export default function NotFound() {
   }, [])
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4">
+      <h1 className="sr-only">page not found</h1>
       <TypingAnimation className="min-h-20">page not found...</TypingAnimation>
       <TypingAnimation className="min-h-24 text-6xl tracking-wide" delay={850} duration={500}>
         404
@@ -48,6 +49,6 @@ export default function NotFound() {
       <a href="/" data-astro-prefetch className="z-10 w-full max-w-xs cursor-pointer">
         <Button className="z-10 w-full max-w-xs cursor-pointer">go home</Button>
       </a>
-    </div>
+    </main>
   )
 }
