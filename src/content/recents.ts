@@ -10,6 +10,11 @@ type Recent = {
 
 const recents: Recent[] = [
   {
+    content: "shipped senu v0.6",
+    links: [{ where: "v0.6", href: "https://github.com/MamuzaD/senu/releases/tag/v0.6.0" }],
+    date: new Date("2026-11-30"),
+  },
+  {
     content: "released senu",
     links: [{ where: "senu", href: "/work/senu", internal: true }],
     date: new Date("2026-10-08"),
