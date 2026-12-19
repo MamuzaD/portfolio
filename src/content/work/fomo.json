@@ -58,7 +58,7 @@
       "type": "video"
     },
     {
-      "src": "/public/work/fomo/poster.jpg",
+      "src": "/src/assets/work/fomo/poster.jpg",
       "alt": "Fomo senior design poster",
       "type": "image"
     }

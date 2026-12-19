@@ -8,13 +8,14 @@ import { LinkPreview } from "@/components/ui/link-preview"
 
 interface RecentWorkProps {
   projects: CollectionEntry<"work">[]
+  workPreviewSrc: string
 }
 
 const keepVideoMuted = (video: HTMLVideoElement | null) => {
   if (video) video.muted = true
 }
 
-const HoverWork = ({ projects }: RecentWorkProps) => {
+const HoverWork = ({ projects, workPreviewSrc }: RecentWorkProps) => {
   const [highlightedProject, setHighlightedProject] = useState<CollectionEntry<"work"> | null>(null)
 
   return (
@@ -150,7 +151,7 @@ const HoverWork = ({ projects }: RecentWorkProps) => {
       <LinkPreview
         url="/work"
         isStatic
-        imageSrc="/socials/work.jpg"
+        imageSrc={workPreviewSrc}
         side="bottom"
         sideOffset={25}
         className="bg-primary-strong text-primary-foreground dark:text-primary-foreground hover:bg-primary-strong/90 relative z-50 rounded-lg px-4 py-2"

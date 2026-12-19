@@ -14,7 +14,7 @@
   "tags": ["Next.js", "shadcn/ui", "Tailwind CSS", "Redis", "Resend", "Machine Learning"],
   "links": [{ "icon": "link", "name": "live", "url": "https://fateapp.dev" }],
   "media": [
-    { "src": "/public/work/fate/fate-canvas.png", "alt": "Fate Hero", "type": "image" },
-    { "src": "/public/work/fate/features.png", "alt": "Fate Features", "type": "image" }
+    { "src": "/src/assets/work/fate/fate-canvas.png", "alt": "Fate Hero", "type": "image" },
+    { "src": "/src/assets/work/fate/features.png", "alt": "Fate Features", "type": "image" }
   ]
 }

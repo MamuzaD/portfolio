@@ -1,4 +1,4 @@
-import type React from "react"
+import { type ReactNode, useEffect } from "react"
 
 import type { social } from "@/content/socials"
 
@@ -7,26 +7,35 @@ import { LinkedinCard } from "@/components/socials/LinkedinCard"
 import { ResumeCard } from "@/components/socials/ResumeCard"
 import { LinkPreview } from "@/components/ui/link-preview"
 
-const cards = {
-  github: GithubCard,
-  linkedin: LinkedinCard,
-  resume: ResumeCard,
-}
-
 type SocialLinkProps = {
   social: social
-  children: React.ReactNode
+  resumeSrc?: string
+  children: ReactNode
   "aria-label"?: string
 }
 
-export const SocialLink = ({ social, children, "aria-label": ariaLabel }: SocialLinkProps) => {
-  const Card = cards[social.card]
+export const SocialLink = ({ social, resumeSrc, children, "aria-label": ariaLabel }: SocialLinkProps) => {
+  // The resume card only mounts on hover, so warm the cache as soon as the navbar hydrates.
+  useEffect(() => {
+    if (social.card !== "resume" || !resumeSrc) return
+    const img = new Image()
+    img.src = resumeSrc
+  }, [social.card, resumeSrc])
+
+  const preview =
+    social.card === "github" ? (
+      <GithubCard />
+    ) : social.card === "linkedin" ? (
+      <LinkedinCard />
+    ) : (
+      <ResumeCard src={resumeSrc ?? ""} />
+    )
 
   return (
     <LinkPreview
       url={social.href}
       target={social.name === "Resume" ? "" : "_blank"}
-      preview={<Card />}
+      preview={preview}
       aria-label={ariaLabel}
     >
       {children}

@@ -1,35 +1,41 @@
+import elvenBroochUrl from "@/assets/particles/lotr/elven-brooch.webp?url"
+import eyeUrl from "@/assets/particles/lotr/eye.webp?url"
+import ringUrl from "@/assets/particles/lotr/ring.webp?url"
+import diamondoreUrl from "@/assets/particles/minecraft/diamondore.webp?url"
+import diamondswordUrl from "@/assets/particles/minecraft/diamondsword.webp?url"
+import grassblockUrl from "@/assets/particles/minecraft/grassblock.webp?url"
+import spidey15Url from "@/assets/particles/spider-man/spidey-15.webp?url"
+import spideyPodUrl from "@/assets/particles/spider-man/spidey-pod.webp?url"
+import spideySenseUrl from "@/assets/particles/spider-man/spidey-sense.webp?url"
+import spideyThinkingUrl from "@/assets/particles/spider-man/spidey-thinking.webp?url"
+import gandalfUrl from "@/assets/profile/gandalf.jpg?url"
+import meUrl from "@/assets/profile/me.jpg?url"
+import minecraftUrl from "@/assets/profile/minecraft.jpg?url"
+import spidermanUrl from "@/assets/profile/spiderman.jpg?url"
+
 export const profiles = [
   {
     name: "Me",
-    path: "/profile/me.jpg",
+    path: meUrl,
     icons: [],
     audio: "",
   },
   {
     name: "Spider-Man",
-    path: "/profile/spiderman.jpg",
-    icons: [
-      "/particles/spider-man/spidey-pod.webp",
-      "/particles/spider-man/spidey-sense.webp",
-      "/particles/spider-man/spidey-thinking.webp",
-      "/particles/spider-man/spidey-15.webp",
-    ],
+    path: spidermanUrl,
+    icons: [spideyPodUrl, spideySenseUrl, spideyThinkingUrl, spidey15Url],
     audio: "",
   },
   {
     name: "Minecraft",
-    path: "/profile/minecraft.jpg",
-    icons: [
-      "/particles/minecraft/grassblock.webp",
-      "/particles/minecraft/diamondsword.webp",
-      "/particles/minecraft/diamondore.webp",
-    ],
+    path: minecraftUrl,
+    icons: [grassblockUrl, diamondswordUrl, diamondoreUrl],
     audio: "",
   },
   {
     name: "Gandalf",
-    path: "/profile/gandalf.jpg",
-    icons: ["/particles/lotr/ring.webp", "/particles/lotr/elven-brooch.webp", "/particles/lotr/eye.webp"],
+    path: gandalfUrl,
+    icons: [ringUrl, elvenBroochUrl, eyeUrl],
     audio: "",
   },
 ]

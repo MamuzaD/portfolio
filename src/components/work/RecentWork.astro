@@ -1,6 +1,8 @@
 ---
+import workPreviewImage from "@/assets/socials/work.jpg"
 import HoverWork from "@/components/work/HoverWork"
 import { byRecency } from "@/lib/utils"
+import { getImage } from "astro:assets"
 import { type CollectionEntry, getCollection } from "astro:content"
 
 type Work = CollectionEntry<"work">
@@ -9,8 +11,10 @@ const projects = (await getCollection("work"))
   .filter((p: Work) => p.data.status !== "archived")
   .sort(byRecency)
   .slice(0, 4)
+
+const workPreview = await getImage({ src: workPreviewImage, width: 640 })
 ---
 
 <>
-  <HoverWork projects={projects} client:load />
+  <HoverWork projects={projects} workPreviewSrc={workPreview.src} client:load />
 </>

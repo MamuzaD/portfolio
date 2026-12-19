@@ -2,14 +2,17 @@ import { Fragment } from "react"
 
 import { CardFrame } from "@/components/socials/CardFrame"
 
+import avatarUrl from "@/assets/socials/linkedin/avatar.jpg?url"
+import bannerUrl from "@/assets/socials/linkedin/banner.jpg?url"
+
 /**
  * Name, headline, photo and banner checked against linkedin.com/in/daniel-mamuza on 2026-10-08.
  */
 const profile = {
   name: "Daniel Mamuza",
   headline: "SWE @ Intellimind | Prev @ PayPal | CS @ UNLV",
-  avatar: "/socials/linkedin/avatar.jpg",
-  banner: "/socials/linkedin/banner.jpg",
+  avatar: avatarUrl,
+  banner: bannerUrl,
 }
 
 // The card only mounts on hover, so warm the cache as soon as the navbar hydrates.

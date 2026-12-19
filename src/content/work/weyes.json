@@ -22,8 +22,8 @@
   "card": { "src": "/work/weyes/demo.mp4", "alt": "Weyes card", "type": "video" },
   "media": [
     { "src": "/work/weyes/demo.mp4", "alt": "Weyes Demo Video", "type": "video" },
-    { "src": "/public/work/weyes/company.jpg", "alt": "Weyes UI of a Company", "type": "image" },
-    { "src": "/public/work/weyes/politician.jpg", "alt": "Weyes UI of a Politician", "type": "image" },
-    { "src": "/public/work/weyes/dense.jpg", "alt": "Weyes dense graph view screenshot", "type": "image" }
+    { "src": "/src/assets/work/weyes/company.jpg", "alt": "Weyes UI of a Company", "type": "image" },
+    { "src": "/src/assets/work/weyes/politician.jpg", "alt": "Weyes UI of a Politician", "type": "image" },
+    { "src": "/src/assets/work/weyes/dense.jpg", "alt": "Weyes dense graph view screenshot", "type": "image" }
   ]
 }

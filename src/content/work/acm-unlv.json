@@ -16,5 +16,5 @@
     { "icon": "github", "name": "github", "url": "https://github.com/MamuzaD/acmunlv" },
     { "icon": "link", "name": "live", "url": "https://acmunlv.vercel.app" }
   ],
-  "media": [{ "src": "/public/work/acm/about.jpg", "alt": "ACM About", "type": "image" }]
+  "media": [{ "src": "/src/assets/work/acm/about.jpg", "alt": "ACM About", "type": "image" }]
 }

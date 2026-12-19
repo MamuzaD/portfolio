@@ -17,6 +17,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
+import arrowUrl from "@/assets/particles/arrow.gif?url"
+
 export default function Contact() {
   const [viewForm, setViewForm] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
@@ -52,7 +54,7 @@ export default function Contact() {
     <section className="relative z-50 flex flex-col items-center">
       {!dropdownOpen && !viewForm && (
         <div className="absolute -right-24 bottom-10 z-10">
-          <img src="/particles/arrow.gif" alt="pointer" className="h-24 w-24 object-contain" />
+          <img src={arrowUrl} alt="pointer" className="h-24 w-24 object-contain" />
         </div>
       )}
       {!viewForm && (

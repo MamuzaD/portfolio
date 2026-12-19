@@ -34,17 +34,17 @@
   },
   "media": [
     {
-      "src": "/public/work/auscult/sounds.webp",
+      "src": "/src/assets/work/auscult/sounds.webp",
       "alt": "Spectrograms of four real recordings: normal heart and atrial fibrillation, normal lung and wheezing",
       "type": "image"
     },
     {
-      "src": "/public/work/auscult/results.webp",
+      "src": "/src/assets/work/auscult/results.webp",
       "alt": "Macro F1 per model, recorded alone vs mixed: linear SVM drops from 0.989 to 0.731 on lung labels and from 0.886 to 0.424 on heart labels",
       "type": "image"
     },
     {
-      "src": "/public/work/auscult/errors.webp",
+      "src": "/src/assets/work/auscult/errors.webp",
       "alt": "Random forest heart confusion matrix: 178 of 195 correct; the biggest confusion is between AV block and atrial fibrillation",
       "type": "image"
     }

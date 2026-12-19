@@ -1,11 +1,21 @@
+import darkMobileUrl from "@/assets/backgrounds/dithering-dark-mobile.webp?url"
+import darkUrl from "@/assets/backgrounds/dithering-dark.webp?url"
+import lightMobileUrl from "@/assets/backgrounds/dithering-light-mobile.webp?url"
+import lightUrl from "@/assets/backgrounds/dithering-light.webp?url"
+
+const backgrounds = {
+  dark: { desktop: darkUrl, mobile: darkMobileUrl },
+  light: { desktop: lightUrl, mobile: lightMobileUrl },
+} as const
+
 export default function ShaderStill({ isDark }: { isDark: boolean }) {
-  const theme = isDark ? "dark" : "light"
+  const background = isDark ? backgrounds.dark : backgrounds.light
 
   return (
     <picture>
-      <source media="(max-aspect-ratio: 1/1)" srcSet={`/backgrounds/dithering-${theme}-mobile.webp`} />
+      <source media="(max-aspect-ratio: 1/1)" srcSet={background.mobile} />
       <img
-        src={`/backgrounds/dithering-${theme}.webp`}
+        src={background.desktop}
         alt=""
         width={1920}
         height={1080}

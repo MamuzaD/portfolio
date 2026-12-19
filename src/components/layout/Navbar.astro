@@ -1,10 +1,14 @@
 ---
+import resumePreviewImage from "@/assets/socials/resume.jpg"
 import ProfilePic from "@/components/layout/ProfilePic.astro"
 import { SocialLink } from "@/components/socials/SocialLink"
 import ScrollProgress from "@/components/ui/ScrollProgress.astro"
 import { SettingsMenu } from "@/components/ui/settings-menu"
 import { socials } from "@/content/socials"
 import { Icon } from "astro-icon/components"
+import { getImage } from "astro:assets"
+
+const resumePreview = await getImage({ src: resumePreviewImage, width: 640 })
 
 const titles = [
   "Software Engineer",
@@ -50,7 +54,12 @@ const titles = [
   </div>
   <div class="hidden place-items-center gap-2 md:flex md:gap-6">
     {socials.map((social, index) => (
-      <SocialLink social={social} client:load aria-label={social.name}>
+      <SocialLink
+        social={social}
+        resumeSrc={social.card === "resume" ? resumePreview.src : undefined}
+        client:load
+        aria-label={social.name}
+      >
         <Icon
           name={social.icon}
           class={`hover:text-primary transition-all hover:scale-110 md:h-7 md:w-7 ${index % 2 === 0 ? "hover:rotate-12" : "hover:-rotate-12"}`}

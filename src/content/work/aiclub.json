@@ -17,8 +17,8 @@
     { "icon": "link", "name": "live", "url": "https://aiunlv.vercel.app" }
   ],
   "media": [
-    { "src": "/public/work/aiclub/discover.jpg", "alt": "AIClub Discover", "type": "image" },
-    { "src": "/public/work/aiclub/events.jpg", "alt": "AIClub Events", "type": "image" },
-    { "src": "/public/work/aiclub/projects.jpg", "alt": "AIClub Projects", "type": "image" }
+    { "src": "/src/assets/work/aiclub/discover.jpg", "alt": "AIClub Discover", "type": "image" },
+    { "src": "/src/assets/work/aiclub/events.jpg", "alt": "AIClub Events", "type": "image" },
+    { "src": "/src/assets/work/aiclub/projects.jpg", "alt": "AIClub Projects", "type": "image" }
   ]
 }

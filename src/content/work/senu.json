@@ -50,7 +50,7 @@
       "type": "video"
     },
     {
-      "src": "/public/work/senu/one-needs-you.png",
+      "src": "/src/assets/work/senu/one-needs-you.png",
       "alt": "\"one needs you.\" above the portfolio tmux status bar, with socials blocked, work done, and copy idle",
       "type": "image"
     }

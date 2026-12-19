@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils"
 
 import { CardFrame } from "@/components/socials/CardFrame"
 
+import paypalLogoUrl from "@/assets/experiences/paypal.png?url"
 import type { GithubContributions } from "@/pages/api/github-contributions"
 
 const WEEKS = 20
@@ -296,13 +297,7 @@ export const GithubCard = () => {
               {tip?.internship ? (
                 <span className="mt-1.5 flex items-center gap-1.5 border-t border-white/15 pt-1.5 font-sans text-[11px] leading-4 font-normal tracking-normal text-white/85 normal-case">
                   <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-white p-[2px]">
-                    <img
-                      src="/experiences/paypal.png"
-                      width={12}
-                      height={12}
-                      alt=""
-                      className="size-3 object-contain"
-                    />
+                    <img src={paypalLogoUrl} width={12} height={12} alt="" className="size-3 object-contain" />
                   </span>
                   PayPal internship
                 </span>

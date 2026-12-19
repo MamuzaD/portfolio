@@ -1,14 +1,6 @@
 import { CardFrame } from "@/components/socials/CardFrame"
 
-const src = "/socials/resume.jpg"
-
-// The card only mounts on hover, so warm the cache as soon as the navbar hydrates.
-if (typeof window !== "undefined") {
-  const img = new Image()
-  img.src = src
-}
-
-export const ResumeCard = () => (
+export const ResumeCard = ({ src }: { src: string }) => (
   <CardFrame label="danielmamuza.com/resume">
     <img
       src={src}
