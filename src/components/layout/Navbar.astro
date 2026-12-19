@@ -5,7 +5,8 @@ import { SocialLink } from "@/components/socials/SocialLink"
 import ScrollProgress from "@/components/ui/ScrollProgress.astro"
 import { SettingsMenu } from "@/components/ui/settings-menu"
 import { socials } from "@/content/socials"
-import { Icon } from "astro-icon/components"
+import { icons } from "@/icons"
+import MenuIcon from "@/icons/menu.svg"
 import { getImage } from "astro:assets"
 
 const resumePreview = await getImage({ src: resumePreviewImage, width: 640 })
@@ -53,19 +54,21 @@ const titles = [
     </a>
   </div>
   <div class="hidden place-items-center gap-2 md:flex md:gap-6">
-    {socials.map((social, index) => (
-      <SocialLink
-        social={social}
-        resumeSrc={social.card === "resume" ? resumePreview.src : undefined}
-        client:load
-        aria-label={social.name}
-      >
-        <Icon
-          name={social.icon}
-          class={`hover:text-primary transition-all hover:scale-110 md:h-7 md:w-7 ${index % 2 === 0 ? "hover:rotate-12" : "hover:-rotate-12"}`}
-        />
-      </SocialLink>
-    ))}
+    {socials.map((social, index) => {
+      const SocialIcon = icons[social.icon]
+      return (
+        <SocialLink
+          social={social}
+          resumeSrc={social.card === "resume" ? resumePreview.src : undefined}
+          client:load
+          aria-label={social.name}
+        >
+          <SocialIcon
+            class={`hover:text-primary transition-all hover:scale-110 md:size-6 ${index % 2 === 0 ? "hover:rotate-12" : "hover:-rotate-12"}`}
+          />
+        </SocialLink>
+      )
+    })}
     <div class="flex items-center gap-4">
       <SettingsMenu client:load />
     </div>
@@ -78,7 +81,7 @@ const titles = [
         class="hover:bg-accent hover:text-accent-foreground z-100 flex size-10 items-center rounded-full p-2"
       >
         <span class="sr-only">Menu</span>
-        <Icon name="mdi--menu" class="size-8" />
+        <MenuIcon class="size-7" />
       </button>
     </template>
   </menu-button>
@@ -98,11 +101,14 @@ const titles = [
       </a>
     </div>
     <div class="flex items-center gap-4">
-      {socials.map((social) => (
-        <a href={social.href} aria-label={social.name}>
-          <Icon name={social.icon} class="hover:text-primary size-7 transition-all hover:scale-110" />
-        </a>
-      ))}
+      {socials.map((social) => {
+        const SocialIcon = icons[social.icon]
+        return (
+          <a href={social.href} aria-label={social.name}>
+            <SocialIcon class="hover:text-primary size-6 transition-all hover:scale-110" />
+          </a>
+        )
+      })}
     </div>
     <div class="flex items-center gap-4">
       <SettingsMenu client:load />

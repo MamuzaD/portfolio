@@ -1,5 +1,5 @@
+import { RiArrowRightCircleLine, RiArrowRightLine } from "@remixicon/react"
 import type { CollectionEntry } from "astro:content"
-import { ArrowRight, ArrowRightCircle } from "lucide-react"
 import { motion } from "motion/react"
 import { useState } from "react"
 
@@ -86,7 +86,7 @@ const HoverWork = ({ projects, workPreviewSrc }: RecentWorkProps) => {
           ) : (
             <div className="animate-bounce rounded-lg p-4 text-center text-neutral-600 transition-transform duration-1500 dark:text-neutral-400">
               hover over a project
-              <ArrowRightCircle className="ml-2 inline-block size-5" />
+              <RiArrowRightCircleLine className="ml-2 inline-block size-5" />
             </div>
           )}
         </div>
@@ -139,7 +139,7 @@ const HoverWork = ({ projects, workPreviewSrc }: RecentWorkProps) => {
                           year: "numeric",
                         })}
                       </span>
-                      <ArrowRight className="ml-2 hidden scale-0 transform transition-transform delay-150 duration-300 group-hover:scale-100 md:block" />
+                      <RiArrowRightLine className="ml-2 hidden scale-0 transform transition-transform delay-150 duration-300 group-hover:scale-100 md:block" />
                     </p>
                   </span>
                 </a>

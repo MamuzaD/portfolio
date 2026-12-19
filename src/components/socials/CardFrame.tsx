@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react"
+import { RiArrowRightUpLine } from "@remixicon/react"
 import type React from "react"
 
 import { cn } from "@/lib/utils"
@@ -19,7 +19,7 @@ export const CardFrame = ({ label, className, children }: CardFrameProps) => (
     <div className={cn("min-h-0 flex-1", className)}>{children}</div>
     <div className="flex h-8 shrink-0 items-center justify-between border-t border-black/[0.08] px-[18px] font-mono text-[10px] tracking-[0.08em] text-neutral-600 uppercase dark:border-white/[0.06] dark:text-neutral-400">
       <span className="truncate">{label}</span>
-      <ArrowUpRight className="size-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900 dark:group-hover:text-neutral-300" />
+      <RiArrowRightUpLine className="size-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900 dark:group-hover:text-neutral-300" />
     </div>
   </div>
 )

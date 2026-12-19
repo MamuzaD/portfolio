@@ -1,4 +1,11 @@
-import { Download, ExternalLink, Minus, Plus, Search, X } from "lucide-react"
+import {
+  RiAddLine,
+  RiCloseLine,
+  RiDownloadLine,
+  RiExternalLinkLine,
+  RiSearchLine,
+  RiSubtractLine,
+} from "@remixicon/react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -47,7 +54,7 @@ export default function SearchPanel({
             title="Download PDF"
           >
             <a href={RESUME_FILE} download="Daniel Mamuza Resume.pdf">
-              <Download className="h-4 w-4" />
+              <RiDownloadLine className="h-4 w-4" />
               Download
             </a>
           </Button>
@@ -57,7 +64,7 @@ export default function SearchPanel({
             title="Open PDF in browser"
           >
             <a href={RESUME_FILE} target="_blank">
-              <ExternalLink className="h-4 w-4" />
+              <RiExternalLinkLine className="h-4 w-4" />
               Open in Browser
             </a>
           </Button>
@@ -75,7 +82,7 @@ export default function SearchPanel({
             className="bg-background/80 backdrop-blur"
             title="Zoom out (-)"
           >
-            <Minus className="h-4 w-4" />
+            <RiSubtractLine className="h-4 w-4" />
           </Button>
 
           <div className="bg-background/80 min-w-16 rounded-md border px-3 py-1 text-center backdrop-blur">
@@ -89,7 +96,7 @@ export default function SearchPanel({
             className="bg-background/80 backdrop-blur"
             title="Zoom in (+)"
           >
-            <Plus className="h-4 w-4" />
+            <RiAddLine className="h-4 w-4" />
           </Button>
 
           <Button
@@ -108,7 +115,7 @@ export default function SearchPanel({
       <div className="border-b p-4">
         <h2 className="mb-3 font-semibold">Search</h2>
         <div className="relative">
-          <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2" />
+          <RiSearchLine className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2" />
           <Input
             type="text"
             placeholder="Search in resume..."
@@ -126,7 +133,7 @@ export default function SearchPanel({
               size="icon"
               className="absolute top-1/2 right-1 h-8 w-8 -translate-y-1/2 hover:bg-transparent"
             >
-              <X className="h-3 w-3" />
+              <RiCloseLine className="h-3 w-3" />
             </Button>
           )}
         </div>

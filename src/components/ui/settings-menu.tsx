@@ -1,6 +1,22 @@
 "use client"
 
-import { Ellipsis, MonitorIcon, MoonIcon, SparklesIcon, SunIcon, Volume2, VolumeX, ZapIcon } from "lucide-react"
+import {
+  RiComputerFill,
+  RiComputerLine,
+  RiEqualizerLine,
+  RiFlashlightFill,
+  RiFlashlightLine,
+  RiMoonFill,
+  RiMoonLine,
+  RiSparklingFill,
+  RiSparklingLine,
+  RiSunFill,
+  RiSunLine,
+  RiVolumeMuteFill,
+  RiVolumeMuteLine,
+  RiVolumeUpFill,
+  RiVolumeUpLine,
+} from "@remixicon/react"
 import { useEffect, useState } from "react"
 
 import { useVisualMode, visualMode } from "@/lib/lite-mode"
@@ -48,7 +64,7 @@ export function SettingsMenu() {
           className="text-foreground hover:text-primary h-7 w-7 rounded-full bg-transparent p-0 hover:bg-transparent"
           aria-label="Settings"
         >
-          <Ellipsis className="h-4 w-4" />
+          <RiEqualizerLine className="size-6!" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={5} className="z-[200] w-52 rounded-2xl p-2 backdrop-blur-sm">
@@ -75,7 +91,11 @@ export function SettingsMenu() {
               onClick={() => setIsMuted(false)}
               aria-pressed={!isMuted}
             >
-              <Volume2 className="h-3.5 w-3.5 shrink-0" />
+              {!isMuted ? (
+                <RiVolumeUpFill className="h-3.5 w-3.5 shrink-0" />
+              ) : (
+                <RiVolumeUpLine className="h-3.5 w-3.5 shrink-0" />
+              )}
               On
             </Button>
             <Button
@@ -92,7 +112,11 @@ export function SettingsMenu() {
               onClick={() => setIsMuted(true)}
               aria-pressed={isMuted}
             >
-              <VolumeX className="h-3.5 w-3.5 shrink-0" />
+              {isMuted ? (
+                <RiVolumeMuteFill className="h-3.5 w-3.5 shrink-0" />
+              ) : (
+                <RiVolumeMuteLine className="h-3.5 w-3.5 shrink-0" />
+              )}
               Off
             </Button>
           </fieldset>
@@ -119,7 +143,7 @@ export function SettingsMenu() {
               onClick={() => setThemeState("theme-light")}
               aria-pressed={theme === "theme-light"}
             >
-              <SunIcon className="h-4 w-4" />
+              {theme === "theme-light" ? <RiSunFill className="h-4 w-4" /> : <RiSunLine className="h-4 w-4" />}
             </Button>
             <Button
               type="button"
@@ -135,7 +159,7 @@ export function SettingsMenu() {
               onClick={() => setThemeState("dark")}
               aria-pressed={theme === "dark"}
             >
-              <MoonIcon className="h-4 w-4" />
+              {theme === "dark" ? <RiMoonFill className="h-4 w-4" /> : <RiMoonLine className="h-4 w-4" />}
             </Button>
             <Button
               type="button"
@@ -151,7 +175,7 @@ export function SettingsMenu() {
               onClick={() => setThemeState("system")}
               aria-pressed={theme === "system"}
             >
-              <MonitorIcon className="h-4 w-4" />
+              {theme === "system" ? <RiComputerFill className="h-4 w-4" /> : <RiComputerLine className="h-4 w-4" />}
             </Button>
           </fieldset>
         </DropdownMenuGroup>
@@ -177,7 +201,11 @@ export function SettingsMenu() {
               onClick={() => visualMode.set("full")}
               aria-pressed={mode === "full"}
             >
-              <SparklesIcon className="h-3.5 w-3.5 shrink-0" />
+              {mode === "full" ? (
+                <RiSparklingFill className="h-3.5 w-3.5 shrink-0" />
+              ) : (
+                <RiSparklingLine className="h-3.5 w-3.5 shrink-0" />
+              )}
               Full
             </Button>
             <Button
@@ -194,7 +222,11 @@ export function SettingsMenu() {
               onClick={() => visualMode.set("lite")}
               aria-pressed={mode === "lite"}
             >
-              <ZapIcon className="h-3.5 w-3.5 shrink-0" />
+              {mode === "lite" ? (
+                <RiFlashlightFill className="h-3.5 w-3.5 shrink-0" />
+              ) : (
+                <RiFlashlightLine className="h-3.5 w-3.5 shrink-0" />
+              )}
               Lite
             </Button>
           </fieldset>

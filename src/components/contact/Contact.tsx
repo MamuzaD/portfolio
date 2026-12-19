@@ -1,6 +1,6 @@
 "use client"
 
-import { Clipboard, Link2 } from "lucide-react"
+import { RiClipboardLine, RiFileList3Fill, RiLinkM } from "@remixicon/react"
 import { motion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 
@@ -76,12 +76,7 @@ export default function Contact() {
                 }}
                 className="flex cursor-pointer items-center gap-2 text-lg"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                  <path
-                    fill="currentColor"
-                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M7 7h2v2H7zm0 4h2v2H7zm0 4h2v2H7zm10 2h-6v-2h6zm0-4h-6v-2h6zm0-4h-6V7h6z"
-                  />
-                </svg>
+                <RiFileList3Fill />
                 <span>contact form</span>
               </DropdownMenuItem>
               {reachouts.map((r) => (
@@ -93,7 +88,7 @@ export default function Contact() {
                   <div className="flex gap-1">
                     <Button size="icon" variant="outline" className="dark:hover:bg-primary-foreground size-9">
                       <a href={r.href} target="_blank" rel="noopener noreferrer">
-                        <Link2 />
+                        <RiLinkM className="size-4!" />
                       </a>
                     </Button>
                     <Button
@@ -102,7 +97,7 @@ export default function Contact() {
                       className="dark:hover:bg-primary-foreground size-9"
                       onClick={() => handleCopy(r.name, r.href)}
                     >
-                      <Clipboard />
+                      <RiClipboardLine className="size-4!" />
                     </Button>
                   </div>
                 </DropdownMenuItem>

@@ -18,7 +18,11 @@ const videoSchema = z.object({
 
 const mediaSchema = (image: ImageFunction) => z.union([imageSchema(image), videoSchema])
 
-const linkSchema = z.object({ url: z.string(), name: z.string(), icon: z.string() })
+const linkSchema = z.object({
+  url: z.string(),
+  name: z.string(),
+  icon: z.enum(["apple", "github", "link", "tags"]),
+})
 const durationSchema = z.object({
   start: z.coerce.date(),
   end: z.union([z.coerce.date(), z.literal("Present")]).optional(),

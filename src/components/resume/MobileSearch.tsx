@@ -1,4 +1,4 @@
-import { Download, Minus, Plus, Search, X } from "lucide-react"
+import { RiAddLine, RiCloseLine, RiDownloadLine, RiSearchLine, RiSubtractLine } from "@remixicon/react"
 
 import { Button } from "@/components/ui/button"
 import { Drawer, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
@@ -41,25 +41,25 @@ export default function MobileSearch({
       <div className="bg-background/95 absolute bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border p-2 shadow-lg backdrop-blur md:hidden">
         {/* zoom controls */}
         <Button onClick={zoomOut} variant="ghost" size="icon" className="h-10 w-10 rounded-full" title="Zoom out">
-          <Minus className="h-4 w-4" />
+          <RiSubtractLine className="h-4 w-4" />
         </Button>
         <div className="bg-muted flex min-w-[50px] items-center justify-center rounded-full px-3 py-2 text-xs font-medium">
           {Math.round(scale * 100)}%
         </div>
         <Button onClick={zoomIn} variant="ghost" size="icon" className="h-10 w-10 rounded-full" title="Zoom in">
-          <Plus className="h-4 w-4" />
+          <RiAddLine className="h-4 w-4" />
         </Button>
         <div className="bg-border mx-1 h-6 w-px" /> {/* divider */}
         {/* download */}
         <Button asChild variant="ghost" size="icon" className="h-10 w-10 rounded-full" title="Download PDF">
           <a href={RESUME_FILE} download="Daniel Mamuza Resume.pdf">
-            <Download className="h-4 w-4" />
+            <RiDownloadLine className="h-4 w-4" />
           </a>
         </Button>
         {/* search button */}
         <DrawerTrigger asChild>
           <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full" title="Search">
-            <Search className="h-4 w-4" />
+            <RiSearchLine className="h-4 w-4" />
           </Button>
         </DrawerTrigger>
       </div>
@@ -72,7 +72,7 @@ export default function MobileSearch({
           </div>
           <DrawerClose asChild>
             <Button variant="ghost" size="icon" className="h-8 w-8">
-              <X className="h-4 w-4" />
+              <RiCloseLine className="h-4 w-4" />
             </Button>
           </DrawerClose>
         </DrawerHeader>
@@ -80,7 +80,7 @@ export default function MobileSearch({
         {/* search box */}
         <div className="border-b p-4">
           <div className="relative">
-            <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2" />
+            <RiSearchLine className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2" />
             <Input
               type="text"
               placeholder="Search in document..."
@@ -98,7 +98,7 @@ export default function MobileSearch({
                 size="icon"
                 className="absolute top-1/2 right-1 h-8 w-8 -translate-y-1/2 hover:bg-transparent"
               >
-                <X className="h-3 w-3" />
+                <RiCloseLine className="h-3 w-3" />
               </Button>
             )}
           </div>

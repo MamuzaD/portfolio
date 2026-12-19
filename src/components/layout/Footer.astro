@@ -1,6 +1,6 @@
 ---
 export const prerender = true
-import { Icon } from "astro-icon/components"
+import RocketLaunchOutlineIcon from "@/icons/rocket-launch.svg"
 import { version } from "../../../package.json"
 
 const currentYear = new Date().getFullYear()
@@ -14,7 +14,7 @@ const lastUpdated = import.meta.env.PUBLIC_COMMIT_DATE
       <a href="https://astro.build/" class="hover-underline-animation">
         Astro{" "}
       </a>
-      <Icon name="mdi--rocket-launch-outline" class="inline-block size-4 md:size-6" />
+      <RocketLaunchOutlineIcon class="inline-block size-5 md:size-6" />
     </p>
     <p>
       &copy; {currentYear}{" "}

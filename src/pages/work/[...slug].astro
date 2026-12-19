@@ -4,8 +4,8 @@ export const prerender = true
 import { type CollectionEntry, getCollection } from "astro:content"
 
 import PhoneFrame from "@/components/work/PhoneFrame.astro"
+import { icons } from "@/icons"
 import Layout from "@/layouts/Layout.astro"
-import { Icon } from "astro-icon/components"
 import { Image } from "astro:assets"
 
 type Work = CollectionEntry<"work">
@@ -134,7 +134,7 @@ const isPhone = (media: Media): media is Extract<Media, { type: "video" }> & { f
             {project.links &&
               project.links.length > 0 &&
               project.links.map((link) => {
-                const icon = `mdi--${link.icon}`
+                const LinkIcon = icons[link.icon]
                 return (
                   <div class="col-span-12 sm:col-span-6">
                     <a
@@ -145,7 +145,7 @@ const isPhone = (media: Media): media is Extract<Media, { type: "video" }> & { f
                     >
                       <span class="flex items-center justify-center gap-8 text-center text-lg font-medium tracking-wider uppercase transition-transform duration-300 group-hover:scale-110">
                         {link.name}
-                        <Icon name={icon} class="inline-block size-7" />
+                        <LinkIcon class="inline-block size-6" />
                       </span>
                     </a>
                   </div>
