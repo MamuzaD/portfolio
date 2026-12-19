@@ -12,7 +12,12 @@
   "links": [{ "icon": "github", "name": "github", "url": "https://github.com/MamuzaD/fliptrick" }],
   "tags": ["iOS", "Swift", "UIKit", "CoreMotion"],
   "banner": { "src": "/src/assets/work/fliptrick/icon.png", "alt": "FlipTrick Banner", "type": "image" },
-  "card": { "src": "/work/fliptrick/card.mp4", "alt": "FlipTrick Card", "type": "video" },
+  "card": {
+    "src": "/work/fliptrick/card.mp4",
+    "alt": "FlipTrick Card",
+    "type": "video",
+    "poster": "/src/assets/work/fliptrick/poster.webp"
+  },
   "media": [
     { "src": "/work/fliptrick/card.mp4", "alt": "FlipTrick Video", "type": "video" },
     { "src": "/src/assets/work/fliptrick/icon.png", "alt": "FlipTrick App Icon", "type": "image" },

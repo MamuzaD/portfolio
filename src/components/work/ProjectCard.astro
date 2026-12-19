@@ -4,40 +4,40 @@ import type { CollectionEntry } from "astro:content"
 
 interface Props {
   project: CollectionEntry<"work">
-  mediaQuery: string
 }
 
-const { project, mediaQuery } = Astro.props
-const { data, id } = project
+const { data, id } = Astro.props.project
+const { card, title, caption } = data
 ---
 
 <a href={`/work/${id}`} class="w-full" data-astro-prefetch transition:persist>
-  {data.card.type === "video" ? (
+  {card.type === "video" ? (
     <video
-      data-work-card-video
+      tabindex="-1"
+      src={card.src}
+      poster={card.poster.src}
       class="animate-fadeIn mx-auto h-auto w-full rounded-lg opacity-100 transition-opacity duration-300 hover:opacity-80"
-      autoplay
+      width={card.poster.width}
+      height={card.poster.height}
       muted
       loop
       playsinline
-      preload="metadata"
+      preload="none"
       transition:name={id}
-    >
-      <source src={data.card.src} type="video/mp4" media={mediaQuery} />
-    </video>
+    />
   ) : (
     <Image
-      src={data.card.src}
-      alt={data.card.alt || ""}
+      src={card.src}
+      alt={card.alt || ""}
       class="animate-fadeIn max-h-[50vh] rounded-lg opacity-100 transition-opacity duration-300 hover:opacity-80"
       transition:name={id}
     />
   )}
   <div class="mt-2 flex items-start justify-between gap-4">
     <div class="flex min-w-0 flex-1 flex-col text-sm leading-5">
-      <span class="font-medium wrap-break-word whitespace-normal">{data.title}</span>
+      <span class="font-medium wrap-break-word whitespace-normal">{title}</span>
       <span class="font-mono text-[11px] tracking-[0.08em] wrap-break-word whitespace-normal text-neutral-700 uppercase dark:text-neutral-400">
-        {data.caption}
+        {caption}
       </span>
     </div>
   </div>

@@ -36,7 +36,8 @@
   "card": {
     "src": "/work/fomo/card.mp4",
     "alt": "Fomo logo",
-    "type": "video"
+    "type": "video",
+    "poster": "/src/assets/work/fomo/poster.webp"
   },
   "media": [
     {

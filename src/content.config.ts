@@ -46,7 +46,7 @@ const work = defineCollection({
 
       // media
       banner: mediaSchema(image),
-      card: mediaSchema(image),
+      card: z.union([imageSchema(image), videoSchema.extend({ poster: image() })]),
       media: z.array(mediaSchema(image)).optional(),
     }),
 })

@@ -1,0 +1,82 @@
+<project-gallery class="grid items-start gap-x-4 gap-y-12 sm:gap-y-6 sm:px-8">
+  <slot />
+</project-gallery>
+
+<style>
+  project-gallery {
+    --columns: 1;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+
+    @media (width >= 40rem) {
+      --columns: 2;
+    }
+
+    @media (width >= 64rem) {
+      --columns: 3;
+    }
+  }
+</style>
+
+<script>
+  class ProjectGallery extends HTMLElement {
+    private motion = matchMedia("(prefers-reduced-motion: reduce)")
+    private resize = new ResizeObserver(() => this.layout())
+    private playback = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!(target instanceof HTMLVideoElement)) continue
+        if (isIntersecting && !this.motion.matches) {
+          target.play().catch((error) => {
+            // A quick scroll can pause a video before play() resolves.
+            if (error.name !== "AbortError") console.warn("Could not play project preview", error)
+          })
+        } else {
+          target.pause()
+        }
+      }
+    })
+
+    connectedCallback() {
+      // Astro restores persisted cards and replaces video nodes during the same swap.
+      queueMicrotask(() => {
+        if (!this.isConnected) return
+
+        for (const card of this.children) this.resize.observe(card)
+        this.motion.addEventListener("change", this.updatePlayback)
+        this.updatePlayback()
+      })
+    }
+
+    disconnectedCallback() {
+      this.resize.disconnect()
+      this.playback.disconnect()
+      this.motion.removeEventListener("change", this.updatePlayback)
+    }
+
+    private updatePlayback = () => {
+      this.playback.disconnect()
+      for (const video of this.querySelectorAll("video")) {
+        if (this.motion.matches) video.pause()
+        else this.playback.observe(video)
+      }
+    }
+
+    private layout() {
+      const styles = getComputedStyle(this)
+      const columns = Number(styles.getPropertyValue("--columns")) || 1
+      const gap = parseFloat(styles.rowGap)
+      const cards = Array.from(this.querySelectorAll<HTMLElement>(":scope > a"))
+      const heights = cards.map((card) => card.getBoundingClientRect().height)
+
+      // Keep recency order across each row, but stack each column independently.
+      const columnHeights = Array<number>(columns).fill(0)
+      cards.forEach((card, index) => {
+        const column = index % columns
+        card.style.gridArea = `1 / ${column + 1}`
+        card.style.marginTop = `${columnHeights[column]}px`
+        columnHeights[column] += heights[index] + gap
+      })
+    }
+  }
+
+  customElements.define("project-gallery", ProjectGallery)
+</script>

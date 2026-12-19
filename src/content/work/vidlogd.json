@@ -15,7 +15,12 @@
   ],
   "tags": ["Go", "Bubble Tea", "TUI", "YouTube API"],
   "banner": { "src": "/work/vidlogd/feature.mp4", "alt": "vidlogd banner", "type": "video" },
-  "card": { "src": "/work/vidlogd/feature.mp4", "alt": "vidlogd banner", "type": "video" },
+  "card": {
+    "src": "/work/vidlogd/feature.mp4",
+    "alt": "vidlogd banner",
+    "type": "video",
+    "poster": "/src/assets/work/vidlogd/poster.webp"
+  },
   "media": [
     { "src": "/src/assets/work/vidlogd/form.webp", "alt": "vidlogd form", "type": "image" },
     { "src": "/src/assets/work/vidlogd/ratings.webp", "alt": "vidlogd ratings", "type": "image" },

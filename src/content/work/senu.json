@@ -31,7 +31,8 @@
   "card": {
     "src": "/work/senu/card.mp4",
     "alt": "Senu's pixel-art desert cycling from night to day over the pyramids, with Senu perched on a dead tree",
-    "type": "video"
+    "type": "video",
+    "poster": "/src/assets/work/senu/poster.webp"
   },
   "media": [
     {

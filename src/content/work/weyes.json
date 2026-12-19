@@ -19,7 +19,12 @@
   ],
   "tags": ["TypeScript", "React", "FastAPI", "D3.js", "Vite", "Tailwind CSS", "shadcn/ui", "PostgreSQL", "Anthropic"],
   "banner": { "src": "/work/weyes/demo.mp4", "alt": "Weyes Banner", "type": "video" },
-  "card": { "src": "/work/weyes/demo.mp4", "alt": "Weyes card", "type": "video" },
+  "card": {
+    "src": "/work/weyes/demo.mp4",
+    "alt": "Weyes card",
+    "type": "video",
+    "poster": "/src/assets/work/weyes/poster.webp"
+  },
   "media": [
     { "src": "/work/weyes/demo.mp4", "alt": "Weyes Demo Video", "type": "video" },
     { "src": "/src/assets/work/weyes/company.jpg", "alt": "Weyes UI of a Company", "type": "image" },

@@ -23,7 +23,8 @@
   "card": {
     "src": "/work/bluff/card.mp4",
     "alt": "Bluff landing page with the app logo on the phone",
-    "type": "video"
+    "type": "video",
+    "poster": "/src/assets/work/bluff/poster.webp"
   },
   "media": [
     {

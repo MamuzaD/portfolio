@@ -30,7 +30,8 @@
   "card": {
     "src": "/work/lectr/card.mp4",
     "alt": "Lectr transcribing a CS422 lecture from April 22, 2026: the progress bar fills to 100%, then the parts combine into 2026-04-22.md",
-    "type": "video"
+    "type": "video",
+    "poster": "/src/assets/work/lectr/poster.webp"
   },
   "media": [
     {

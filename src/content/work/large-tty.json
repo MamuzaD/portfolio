@@ -23,7 +23,8 @@
   "card": {
     "src": "/work/large-tty/cursor-loop.mp4",
     "alt": "large-tty terminal with a blinking cursor",
-    "type": "video"
+    "type": "video",
+    "poster": "/src/assets/work/large-tty/poster.webp"
   },
   "media": [
     {
