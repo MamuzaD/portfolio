@@ -2,7 +2,6 @@ import react from "@astrojs/react"
 import sitemap from "@astrojs/sitemap"
 import vercel from "@astrojs/vercel"
 import tailwindcss from "@tailwindcss/vite"
-import compressor from "astro-compressor"
 import icon from "astro-icon"
 import { defineConfig } from "astro/config"
 
@@ -23,7 +22,7 @@ export default defineConfig({
     defaultStrategy: "hover",
   },
 
-  integrations: [react(), icon(), sitemap(), compressor()],
+  integrations: [react(), icon(), sitemap()],
   output: "server",
   adapter: vercel({
     maxDuration: 25,
