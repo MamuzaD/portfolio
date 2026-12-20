@@ -5,6 +5,7 @@ import Layout from "@/layouts/Layout.astro"
 
 import About from "@/components/about/About.astro"
 import Contact from "@/components/contact/Contact"
+import ContactForm from "@/components/contact/ContactForm"
 import Experience from "@/components/experience/Experience.astro"
 import Welcome from "@/components/Welcome.astro"
 import RecentWork from "@/components/work/RecentWork.astro"
@@ -19,6 +20,14 @@ import texts from "@/content/texts"
       <Experience />
       <RecentWork />
       <Contact client:load />
+      <noscript>
+        <section id="contact">
+          <p id="contact-sent" class="mb-4 hidden text-center text-2xl target:block">
+            sent! thanks for reaching out
+          </p>
+          <ContactForm />
+        </section>
+      </noscript>
     </div>
   </main>
 </Layout>

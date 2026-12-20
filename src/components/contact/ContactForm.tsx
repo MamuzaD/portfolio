@@ -1,43 +1,45 @@
 "use client"
 
-import emailjs from "@emailjs/browser"
-import { useId, useState } from "react"
-import { z } from "zod"
+import { useEffect, useId, useRef, useState } from "react"
+
+import {
+  contactFormSchema,
+  extractContactFieldErrors,
+  type ContactFieldErrors,
+  type ContactFormValues,
+} from "@/lib/contact"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 
-const formSchema = z.object({
-  name: z.string().min(2, { message: "please include a name" }).max(50, {
-    message: "that's a long name, could you use a nickname perhaps",
-  }),
-  email: z.email({ error: "please use a valid email" }),
-  message: z.string().min(10, { message: "bit of a short message" }).max(500, {
-    message: "bit of a long message, would you rather discuss in a meeting?",
-  }),
-})
-
-type FormValues = z.infer<typeof formSchema>
-type FieldErrors = Partial<Record<keyof FormValues, string>>
-
 interface ContactFormProps {
-  setViewForm: (value: React.SetStateAction<boolean>) => void
-  setDropdownOpen: (value: React.SetStateAction<boolean>) => void
+  onClose?: (showMenu?: boolean) => void
 }
 
-const service = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID
-const template = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID
-const publicKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY
+interface ContactApiResponse {
+  ok?: boolean
+  error?: string
+  fieldErrors?: ContactFieldErrors
+}
 
-export default function ContactForm({ setViewForm, setDropdownOpen }: ContactFormProps) {
+export default function ContactForm({ onClose }: ContactFormProps) {
   const id = useId()
+  const successRef = useRef<HTMLOutputElement>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
-  const [error, setError] = useState(false)
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({})
 
-  function clearFieldError(field: keyof FormValues) {
+  useEffect(() => {
+    if (!isSubmitted || !onClose) return
+    successRef.current?.focus()
+    const timeout = setTimeout(() => onClose(), 2000)
+    return () => clearTimeout(timeout)
+  }, [isSubmitted, onClose])
+
+  function clearFieldError(field: keyof ContactFormValues) {
     setFieldErrors((prev) => {
       if (!(field in prev)) return prev
       const { [field]: _, ...rest } = prev
@@ -45,29 +47,22 @@ export default function ContactForm({ setViewForm, setDropdownOpen }: ContactFor
     })
   }
 
-  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    setError(false)
+    if (isSubmitting) return
+
+    setErrorMessage(null)
 
     const form = event.currentTarget
     const formData = new FormData(form)
-    const parsed = formSchema.safeParse({
+    const parsed = contactFormSchema.safeParse({
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
       message: String(formData.get("message") ?? ""),
     })
 
     if (!parsed.success) {
-      const nextErrors: FieldErrors = {}
-      let firstInvalid: keyof FormValues | null = null
-      for (const issue of parsed.error.issues) {
-        const key = issue.path[0]
-        if (typeof key === "string" && !(key in nextErrors)) {
-          const field = key as keyof FormValues
-          nextErrors[field] = issue.message
-          firstInvalid ??= field
-        }
-      }
+      const { fieldErrors: nextErrors, firstInvalid } = extractContactFieldErrors(parsed.error)
       setFieldErrors(nextErrors)
       if (firstInvalid) {
         const el = form.elements.namedItem(firstInvalid)
@@ -77,43 +72,88 @@ export default function ContactForm({ setViewForm, setDropdownOpen }: ContactFor
     }
 
     setFieldErrors({})
-    const templateParams = {
-      from_name: parsed.data.name,
-      from_email: parsed.data.email,
-      message: parsed.data.message,
-    }
+    setIsSubmitting(true)
 
-    emailjs.send(service, template, templateParams, { publicKey }).then(
-      () => {
-        setIsSubmitted(true)
-        setTimeout(() => {
-          setViewForm(false)
-        }, 2000)
-      },
-      () => {
-        setError(true)
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...parsed.data,
+          company_fax: String(formData.get("company_fax") ?? ""),
+        }),
+      })
+
+      let body: ContactApiResponse | null = null
+      try {
+        body = (await response.json()) as ContactApiResponse
+      } catch {
+        body = null
       }
-    )
+
+      if (!response.ok || !body?.ok) {
+        if (body?.fieldErrors) {
+          setFieldErrors(body.fieldErrors)
+          const firstField = (Object.keys(body.fieldErrors) as (keyof ContactFormValues)[])[0]
+          if (firstField) {
+            const el = form.elements.namedItem(firstField)
+            if (el instanceof HTMLElement) el.focus()
+          }
+          return
+        }
+
+        setErrorMessage(body?.error || "something went wrong :(")
+        return
+      }
+
+      setIsSubmitted(true)
+    } catch {
+      setErrorMessage("something went wrong :(")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
     <div className="flex flex-col items-center">
       <h3 className="z-50 mb-4 min-h-26 pb-5 text-center text-4xl font-bold">
-        <button
-          type="button"
-          className="hover-underline-animation cursor-pointer"
-          onClick={() => {
-            setViewForm(false)
-            setDropdownOpen(true)
-          }}
-        >
-          contact me
-        </button>
+        {onClose ? (
+          <button
+            type="button"
+            className="hover-underline-animation cursor-pointer"
+            disabled={isSubmitting}
+            onClick={() => onClose(true)}
+          >
+            contact me
+          </button>
+        ) : (
+          "contact me"
+        )}
       </h3>
       {isSubmitted ? (
-        <p className="text-primary text-2xl font-medium">sent! thanks for reaching out</p>
+        <output ref={successRef} tabIndex={-1} className="text-primary text-2xl font-medium">
+          sent! thanks for reaching out
+        </output>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        <form
+          action="/api/contact"
+          method="post"
+          onSubmit={handleSubmit}
+          noValidate={Boolean(onClose)}
+          aria-busy={isSubmitting}
+          className="space-y-6"
+        >
+          <input
+            type="text"
+            name="company_fax"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+          />
           <div className="space-y-2">
             <Label htmlFor={`${id}-name`} className={fieldErrors.name ? "text-destructive" : undefined}>
               name
@@ -122,7 +162,12 @@ export default function ContactForm({ setViewForm, setDropdownOpen }: ContactFor
               id={`${id}-name`}
               name="name"
               type="text"
+              autoComplete="name"
+              required
+              minLength={2}
+              maxLength={50}
               placeholder="name"
+              readOnly={isSubmitting}
               onChange={() => clearFieldError("name")}
               aria-invalid={Boolean(fieldErrors.name)}
               aria-describedby={fieldErrors.name ? `${id}-name-error` : undefined}
@@ -142,7 +187,10 @@ export default function ContactForm({ setViewForm, setDropdownOpen }: ContactFor
               id={`${id}-email`}
               name="email"
               type="email"
+              autoComplete="email"
+              required
               placeholder="name@example.com"
+              readOnly={isSubmitting}
               onChange={() => clearFieldError("email")}
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? `${id}-email-error` : undefined}
@@ -161,7 +209,11 @@ export default function ContactForm({ setViewForm, setDropdownOpen }: ContactFor
             <Textarea
               id={`${id}-message`}
               name="message"
+              required
+              minLength={10}
+              maxLength={500}
               placeholder="hey i saw your portfolio..."
+              readOnly={isSubmitting}
               onChange={() => clearFieldError("message")}
               aria-invalid={Boolean(fieldErrors.message)}
               aria-describedby={fieldErrors.message ? `${id}-message-error` : undefined}
@@ -174,11 +226,19 @@ export default function ContactForm({ setViewForm, setDropdownOpen }: ContactFor
             )}
           </div>
           <div className="flex place-items-center justify-between gap-4">
-            <Button type="submit">Submit</Button>
-            {error && <div className="mb-4 text-center font-medium text-red-600">{"something went wrong :("}</div>}
-            <Button type="button" variant="secondary" onClick={() => setViewForm(false)}>
-              Cancel
+            <Button type="submit" aria-disabled={isSubmitting}>
+              {isSubmitting ? "Sending..." : "Submit"}
             </Button>
+            {errorMessage && (
+              <p role="alert" className="text-destructive text-center text-sm font-medium">
+                {errorMessage}
+              </p>
+            )}
+            {onClose && (
+              <Button type="button" variant="secondary" disabled={isSubmitting} onClick={() => onClose()}>
+                Cancel
+              </Button>
+            )}
           </div>
         </form>
       )}
