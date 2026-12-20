@@ -81,3 +81,31 @@ export async function getCachedData<T>(key: string): Promise<T | null> {
     return null
   }
 }
+
+export async function checkRateLimit(
+  key: string,
+  maxRequests: number,
+  windowSeconds: number
+): Promise<{ allowed: true } | { allowed: false; retryAfterSeconds: number } | null> {
+  const client = getRedisClient()
+  if (!client) {
+    console.error("Redis: Rate limiting requires a configured client")
+    return null
+  }
+
+  const scopedKey = namespacedKey(key)
+  try {
+    // Set the expiry only once so later attempts never extend the window.
+    const [count, , ttl] = await client
+      .multi()
+      .incr(scopedKey)
+      .expire(scopedKey, windowSeconds, "NX")
+      .ttl(scopedKey)
+      .exec<[number, number, number]>()
+    if (count <= maxRequests) return { allowed: true }
+    return { allowed: false, retryAfterSeconds: Math.max(1, ttl) }
+  } catch (error) {
+    console.error("Redis: Rate limit unavailable:", error)
+    return null
+  }
+}
