@@ -2,7 +2,6 @@
 
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card"
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react"
-import { encode } from "qss"
 import React from "react"
 
 import { cn } from "@/lib/utils"
@@ -47,16 +46,16 @@ export const LinkPreview = ({
 }: LinkPreviewProps) => {
   let src = imageSrc
   if (!preview && !isStatic) {
-    const params = encode({
-      url,
-      screenshot: true,
-      meta: false,
+    const params = new URLSearchParams({
+      ...(url ? { url } : {}),
+      screenshot: "true",
+      meta: "false",
       embed: "screenshot.url",
       colorScheme: "dark",
-      "viewport.isMobile": true,
-      "viewport.deviceScaleFactor": 1,
-      "viewport.width": width * 3,
-      "viewport.height": height * 3,
+      "viewport.isMobile": "true",
+      "viewport.deviceScaleFactor": "1",
+      "viewport.width": String(width * 3),
+      "viewport.height": String(height * 3),
     })
     src = `https://api.microlink.io/?${params}`
   }
