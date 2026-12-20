@@ -4,8 +4,8 @@ import { ClientRouter } from "astro:transitions"
 
 import Footer from "@/components/layout/Footer.astro"
 import Navbar from "@/components/layout/Navbar.astro"
-import ParticlesBG from "@/components/layout/Particles"
-import ShaderOverlay from "@/components/layout/shader/ShaderOverlay"
+import ParticlesBG from "@/components/layout/particles/Particles.astro"
+import ShaderOverlay from "@/components/layout/shader/ShaderOverlay.astro"
 import PostHog from "@/components/PostHog.astro"
 import { SEO } from "astro-seo"
 
@@ -102,13 +102,13 @@ const canonical = currentPath === "/" ? siteURL : `${siteURL}${currentPath}`
     <PostHog />
   </head>
   <body>
-    <ParticlesBG client:only="react" />
+    <ParticlesBG />
     <Navbar />
     <div class="mx-6 md:mx-0">
       <slot />
     </div>
 
-    <ShaderOverlay client:only="react" />
+    <ShaderOverlay />
     <Footer />
   </body>
 </html>
@@ -157,61 +157,35 @@ const canonical = currentPath === "/" ? siteURL : `${siteURL}${currentPath}`
   document.addEventListener("astro:before-swap", (ev) => {
     setDarkMode(ev.newDocument)
   })
+</script>
 
-  // sounds
-  const sounds = ["/sounds/click1.wav", "/sounds/click2.wav", "/sounds/click3.wav", "/sounds/click4.wav"]
+<script>
+  import { playClickSound } from "@/lib/sound"
 
-  let isPlaying = false
-  let sound = new Audio()
-  const soundElements = (window.__soundElements ??= new WeakSet())
+  const soundElements = new WeakSet<Element>()
+  const handleSoundClick = () => playClickSound()
 
-  const playRandomSound = () => {
-    // Check if sound is muted
-    if (window.soundMuted) return
-
-    const randomSound = sounds[Math.floor(Math.random() * sounds.length)]
-
-    if (isPlaying) {
-      sound.pause()
-      sound.currentTime = 0
-    }
-
-    sound.src = randomSound
-
-    isPlaying = true
-    sound.play()
-
-    sound.addEventListener(
-      "ended",
-      () => {
-        isPlaying = false
-      },
-      { once: true }
-    )
-  }
-
-  const attachSound = (el) => {
+  const attachSound = (el: Element) => {
     if (el.classList.contains("no-sound") || soundElements.has(el)) return
     soundElements.add(el)
-    el.addEventListener("click", playRandomSound)
-  }
-
-  const initSounds = () => {
-    document.querySelectorAll("button, a").forEach(attachSound)
+    el.addEventListener("click", handleSoundClick)
   }
 
   const observer = new MutationObserver((mutations) => {
-    mutations.forEach((m) => {
-      m.addedNodes.forEach((node) => {
-        if (node.nodeType !== 1) return
+    for (const m of mutations) {
+      for (const node of m.addedNodes) {
+        if (!(node instanceof Element)) continue
         if (node.matches("button, a")) attachSound(node)
-        node.querySelectorAll && node.querySelectorAll("button, a").forEach(attachSound)
-      })
-    })
+        node.querySelectorAll("button, a").forEach(attachSound)
+      }
+    }
   })
 
-  observer.observe(document.body, { childList: true, subtree: true })
+  const initSounds = () => {
+    observer.disconnect()
+    observer.observe(document.body, { childList: true, subtree: true })
+    document.querySelectorAll("button, a").forEach(attachSound)
+  }
 
   document.addEventListener("astro:page-load", initSounds)
-  initSounds()
 </script>

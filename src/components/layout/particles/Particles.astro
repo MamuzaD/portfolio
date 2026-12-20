@@ -1,0 +1,89 @@
+<particles-bg transition:persist="particles-bg"></particles-bg>
+
+<script>
+  import { visualMode } from "@/lib/lite-mode"
+  import { currentProfile, getIcons } from "@/lib/store"
+
+  import type { ParticlesController } from "./particles-canvas"
+
+  class ParticlesBgElement extends HTMLElement {
+    private controller: ParticlesController | null = null
+    private unsubscribeMode: (() => void) | null = null
+    private unsubscribeProfile: (() => void) | null = null
+    private mountToken = 0
+    private activeIconsKey = ""
+    private initialized = false
+
+    connectedCallback() {
+      if (this.initialized) return
+      this.initialized = true
+
+      this.unsubscribeMode = visualMode.listen(() => {
+        void this.reconcile()
+      })
+      this.unsubscribeProfile = currentProfile.listen(() => {
+        void this.reconcile()
+      })
+      void this.reconcile()
+    }
+
+    // Preserves the Canvas2D loop and particles when Astro persists this element via moveBefore().
+    connectedMoveCallback() {}
+
+    disconnectedCallback() {
+      // Defer teardown so same-document moves (appendChild during transition:persist) keep particles alive.
+      queueMicrotask(() => {
+        if (this.isConnected) return
+        this.initialized = false
+        this.mountToken++
+        this.unsubscribeMode?.()
+        this.unsubscribeMode = null
+        this.unsubscribeProfile?.()
+        this.unsubscribeProfile = null
+        this.controller?.dispose()
+        this.controller = null
+        this.activeIconsKey = ""
+      })
+    }
+
+    private async reconcile() {
+      const token = ++this.mountToken
+      const icons = getIcons()
+      const shouldRun = visualMode.get() === "full" && icons.length > 0
+
+      if (!shouldRun) {
+        this.controller?.dispose()
+        this.controller = null
+        this.activeIconsKey = ""
+        return
+      }
+
+      const iconsKey = icons.join("|")
+      if (this.controller) {
+        if (iconsKey !== this.activeIconsKey) {
+          this.activeIconsKey = iconsKey
+          this.controller.setIcons(icons)
+        }
+        return
+      }
+
+      try {
+        const { mountParticlesCanvas } = await import("./particles-canvas")
+        if (token !== this.mountToken || !this.isConnected) return
+        if (visualMode.get() !== "full") return
+
+        const latestIcons = getIcons()
+        if (latestIcons.length === 0) return
+
+        this.activeIconsKey = latestIcons.join("|")
+        this.controller = mountParticlesCanvas(this, latestIcons)
+      } catch {
+        // chunk failed to load; particles stay hidden
+      }
+    }
+  }
+
+  if (!customElements.get("particles-bg")) {
+    customElements.define("particles-bg", ParticlesBgElement)
+  }
+</script>

@@ -1,0 +1,240 @@
+---
+import darkMobileUrl from "@/assets/backgrounds/dithering-dark-mobile.webp?url"
+import darkUrl from "@/assets/backgrounds/dithering-dark.webp?url"
+import lightMobileUrl from "@/assets/backgrounds/dithering-light-mobile.webp?url"
+import lightUrl from "@/assets/backgrounds/dithering-light.webp?url"
+---
+
+<shader-overlay
+  aria-hidden="true"
+  transition:persist="shader-overlay"
+  class="pointer-events-none fixed inset-0"
+  style="z-index: -1;"
+  data-dark-desktop={darkUrl}
+  data-dark-mobile={darkMobileUrl}
+  data-light-desktop={lightUrl}
+  data-light-mobile={lightMobileUrl}
+>
+  <!-- Keep the fade in viewport coordinates, even when the still is cropped. -->
+  <div class="shader-mask absolute inset-x-0 top-0 mx-auto h-full max-h-[1440px] w-full max-w-[2560px]">
+    <picture class="shader-still hidden">
+      <source media="(max-aspect-ratio: 1/1)" />
+      <img
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+        fetchpriority="low"
+        class="absolute inset-0 h-full w-full object-cover object-top"
+      />
+    </picture>
+  </div>
+</shader-overlay>
+
+<style>
+  /* Applied only to the static still; the WebGL2 shader computes the same vignette in-fragment. */
+  .shader-still img {
+    mask-image: radial-gradient(ellipse 60% 65% at 50% 40%, black 25%, transparent 90%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 65% at 50% 40%, black 25%, transparent 90%);
+  }
+
+  shader-overlay :global(.shader-canvas) {
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+  }
+
+  shader-overlay :global(.shader-canvas.is-visible) {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    shader-overlay :global(.shader-canvas) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { hasWebGL, visualMode } from "@/lib/lite-mode"
+
+  import type { DitheringController } from "./dithering-webgl"
+
+  class ShaderOverlayElement extends HTMLElement {
+    private controller: DitheringController | null = null
+    private themeObserver: MutationObserver | null = null
+    private unsubscribeMode: (() => void) | null = null
+    private hideStillTimer: number | undefined
+    private mountToken = 0
+    private hasShownStill = false
+    private failed = false
+    private initialized = false
+
+    connectedCallback() {
+      if (this.initialized) return
+      this.initialized = true
+
+      this.themeObserver = new MutationObserver(() => {
+        if (!this.getStill()?.classList.contains("hidden")) {
+          this.syncStillTheme()
+        }
+        this.controller?.setTheme(this.isDark())
+      })
+      this.themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+      })
+
+      this.unsubscribeMode = visualMode.listen(() => {
+        void this.reconcile()
+      })
+      void this.reconcile()
+    }
+
+    // Preserves the WebGL2 context when Astro persists this element via moveBefore().
+    connectedMoveCallback() {}
+
+    disconnectedCallback() {
+      // Defer teardown so same-document moves (appendChild during transition:persist) keep the context alive.
+      queueMicrotask(() => {
+        if (this.isConnected) return
+        this.initialized = false
+        this.mountToken++
+        window.clearTimeout(this.hideStillTimer)
+        this.themeObserver?.disconnect()
+        this.themeObserver = null
+        this.unsubscribeMode?.()
+        this.unsubscribeMode = null
+        this.controller?.dispose()
+        this.controller = null
+      })
+    }
+
+    private isDark(): boolean {
+      return document.documentElement.classList.contains("dark")
+    }
+
+    private getMaskContainer(): HTMLElement | null {
+      return this.querySelector<HTMLElement>(".shader-mask")
+    }
+
+    private getStill(): HTMLPictureElement | null {
+      return this.querySelector<HTMLPictureElement>(".shader-still")
+    }
+
+    private syncStillTheme() {
+      const still = this.getStill()
+      if (!still) return
+      const dark = this.isDark()
+      const desktop = dark ? this.dataset.darkDesktop : this.dataset.lightDesktop
+      const mobile = dark ? this.dataset.darkMobile : this.dataset.lightMobile
+      const source = still.querySelector("source")
+      const img = still.querySelector("img")
+      if (source && mobile && source.srcset !== mobile) source.srcset = mobile
+      if (img && desktop && img.getAttribute("src") !== desktop) img.src = desktop
+    }
+
+    private setStillVisible(visible: boolean) {
+      const still = this.getStill()
+      if (!still) return
+      still.classList.toggle("hidden", !visible)
+      if (visible) this.hasShownStill = true
+    }
+
+    private async reconcile() {
+      const token = ++this.mountToken
+      window.clearTimeout(this.hideStillTimer)
+
+      const isLite = visualMode.get() === "lite"
+      if (isLite) this.failed = false
+
+      // Lite never probes WebGL or downloads the animation module.
+      const useStill = this.failed || isLite || !hasWebGL()
+
+      if (useStill) {
+        this.controller?.dispose()
+        this.controller = null
+        this.syncStillTheme()
+        this.setStillVisible(true)
+        return
+      }
+
+      if (this.controller) {
+        this.controller.setTheme(this.isDark())
+        return
+      }
+
+      const container = this.getMaskContainer()
+      if (!container) return
+
+      // Keep Lite's still visible until the WebGL shader finishes fading in.
+      if (this.hasShownStill) {
+        this.syncStillTheme()
+        this.setStillVisible(true)
+      }
+
+      try {
+        const { mountDitheringShader } = await import("./dithering-webgl")
+        if (token !== this.mountToken || !this.isConnected) return
+
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+        const controller = mountDitheringShader({
+          container,
+          isDark: this.isDark(),
+          onFirstFrame: () => {
+            if (token !== this.mountToken || !this.isConnected) return
+            const canvas = container.querySelector<HTMLCanvasElement>(".shader-canvas")
+            if (!canvas) return
+
+            if (reducedMotion) {
+              canvas.classList.add("is-visible")
+              this.setStillVisible(false)
+              return
+            }
+
+            const finishFade = () => {
+              if (token !== this.mountToken || !canvas.classList.contains("is-visible")) return
+              window.clearTimeout(this.hideStillTimer)
+              this.setStillVisible(false)
+            }
+
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                if (token !== this.mountToken || !this.isConnected) return
+                canvas.addEventListener("transitionend", finishFade, { once: true })
+                this.hideStillTimer = window.setTimeout(finishFade, 450)
+                canvas.classList.add("is-visible")
+              })
+            })
+          },
+          onError: () => {
+            if (token !== this.mountToken) return
+            this.failed = true
+            this.controller?.dispose()
+            this.controller = null
+            this.syncStillTheme()
+            this.setStillVisible(true)
+          },
+        })
+
+        if (!controller) {
+          this.failed = true
+          this.syncStillTheme()
+          this.setStillVisible(true)
+          return
+        }
+
+        this.controller = controller
+      } catch {
+        if (token !== this.mountToken || !this.isConnected) return
+        this.failed = true
+        this.syncStillTheme()
+        this.setStillVisible(true)
+      }
+    }
+  }
+
+  if (!customElements.get("shader-overlay")) {
+    customElements.define("shader-overlay", ShaderOverlayElement)
+  }
+</script>

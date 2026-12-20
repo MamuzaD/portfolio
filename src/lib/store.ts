@@ -11,7 +11,7 @@ export const cycleProfile = () => {
 }
 
 export const getIcons = (): string[] => {
-  let currentIndex = profiles.findIndex((profile) => profile.name === currentProfile.get())
+  const currentIndex = profiles.findIndex((profile) => profile.name === currentProfile.get())
 
-  return profiles[currentIndex].icons
+  return profiles[currentIndex]?.icons ?? []
 }
