@@ -1,5 +1,3 @@
-import { RiMailFill, RiLinkedinBoxFill } from "@remixicon/react"
-
 import type { IconName } from "@/icons"
 
 export type social = {
@@ -9,11 +7,7 @@ export type social = {
   card: "github" | "linkedin" | "resume"
 }
 
-type reachout = {
-  name: string
-  href: string
-  icon: React.ReactElement
-}
+export const linkedinUrl = "https://linkedin.com/in/daniel-mamuza"
 
 export const socials: social[] = [
   {
@@ -25,7 +19,7 @@ export const socials: social[] = [
   {
     name: "LinkedIn",
     icon: "linkedin",
-    href: "https://linkedin.com/in/daniel-mamuza",
+    href: linkedinUrl,
     card: "linkedin",
   },
   {
@@ -33,18 +27,5 @@ export const socials: social[] = [
     icon: "file-document-outline",
     href: "/resume",
     card: "resume",
-  },
-]
-
-export const reachouts: reachout[] = [
-  {
-    name: "hello@danielmamuza.com",
-    icon: <RiMailFill />,
-    href: "mailto:hello@danielmamuza.com",
-  },
-  {
-    name: "in/daniel-mamuza",
-    icon: <RiLinkedinBoxFill />,
-    href: "https://linkedin.com/in/daniel-mamuza",
   },
 ]
