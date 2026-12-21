@@ -89,7 +89,21 @@ export default function Contact() {
                   className="scroll-mt-24 scroll-mb-6 overflow-clip [overflow-clip-margin:8px]"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
+                  exit={
+                    reduceMotion
+                      ? { height: 0, opacity: 0, transition: { duration: 0 } }
+                      : {
+                          height: 0,
+                          opacity: 0,
+                          y: -4,
+                          // fade the note out first, then close the gap
+                          transition: {
+                            opacity: { duration: 0.14, ease: "easeOut" },
+                            y: { duration: 0.14, ease: "easeOut" },
+                            height: { delay: 0.1, duration: 0.24, ease: [0.65, 0, 0.35, 1] },
+                          },
+                        }
+                  }
                   transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
                   onAnimationComplete={() => {
                     if (formRef.current?.offsetHeight) {
@@ -155,7 +169,11 @@ export default function Contact() {
             </div>
             <output
               aria-live="polite"
-              className={`absolute inset-x-0 top-full mt-1 text-center text-sm font-medium ${feedback?.copied ? "text-primary-strong" : "text-muted-foreground"}`}
+              className={
+                feedback?.copied
+                  ? "sr-only"
+                  : "text-muted-foreground absolute inset-x-0 top-full mt-1 text-center text-sm font-medium"
+              }
             >
               {feedback?.text}
             </output>

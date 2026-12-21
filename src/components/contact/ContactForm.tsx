@@ -1,8 +1,8 @@
 "use client"
 
-import { RiCheckLine, RiErrorWarningLine, RiSendPlaneFill } from "@remixicon/react"
+import { RiErrorWarningLine, RiSendPlaneFill } from "@remixicon/react"
 import { motion, useReducedMotion, type Variants } from "motion/react"
-import { useCallback, useEffect, useId, useRef, useState } from "react"
+import { Fragment, useCallback, useEffect, useId, useRef, useState } from "react"
 
 import {
   contactFormSchema,
@@ -34,20 +34,53 @@ function Brush() {
       aria-hidden
       viewBox="0 0 270 6"
       preserveAspectRatio="none"
-      className="fill-primary-strong pointer-events-none absolute inset-x-0 -bottom-[3px] h-1.5 w-full origin-left scale-x-0 group-focus-within/blank:scale-x-100 group-has-aria-invalid/blank:scale-x-100 group-has-aria-invalid/blank:fill-red-600 motion-safe:transition-transform motion-safe:duration-300 dark:group-has-aria-invalid/blank:fill-red-400"
+      className="fill-ink pointer-events-none absolute inset-x-0 -bottom-[3px] h-1.5 w-full origin-left scale-x-0 group-focus-within/blank:scale-x-100 group-has-aria-invalid/blank:scale-x-100 group-has-aria-invalid/blank:fill-red-600 motion-safe:transition-transform motion-safe:duration-300 dark:group-has-aria-invalid/blank:fill-red-400"
     >
       <path d="M1 3Q109 -2 267 2 Q273 3 266 4 Q128 2 2 6 Q-1 6 1 3Z" />
     </svg>
   )
 }
 
-const stagger: Variants = {
+const ease = [0.22, 1, 0.36, 1] as const
+
+// the note writes itself in: words rise one after another, each blank is inked in left to right
+const note: Variants = {
   hidden: {},
-  shown: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } },
+  shown: { transition: { staggerChildren: 0.035, delayChildren: 0.06 } },
 }
-const rise: Variants = {
-  hidden: { opacity: 0, y: 8 },
-  shown: { opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } },
+const word: Variants = {
+  hidden: { opacity: 0, y: 4 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.22, ease } },
+}
+const mark: Variants = {
+  hidden: { opacity: 0 },
+  shown: { opacity: 1, transition: { duration: 0.2 } },
+}
+// negative insets keep the brushstroke below the blank unclipped once revealed
+const ink: Variants = {
+  hidden: { opacity: 0, clipPath: "inset(-8px 100% -8px -8px)" },
+  shown: {
+    opacity: 1,
+    clipPath: "inset(-8px -8px -8px -8px)",
+    transition: { duration: 0.32, ease: [0.65, 0, 0.35, 1] },
+  },
+}
+const settle = (delay: number): Variants => ({
+  hidden: { opacity: 0, y: 6 },
+  shown: { opacity: 1, y: 0, transition: { delay, duration: 0.28, ease } },
+})
+const messageIn = settle(0.4)
+const footerIn = settle(0.48)
+
+function Words({ text }: { text: string }) {
+  return text.split(" ").map((w, i) => (
+    <Fragment key={i}>
+      {i > 0 && " "}
+      <motion.span variants={word} className="inline-block">
+        {w}
+      </motion.span>
+    </Fragment>
+  ))
 }
 
 function focusField(form: HTMLFormElement, field: ContactField | null | undefined) {
@@ -170,16 +203,25 @@ export default function ContactForm({ onClose }: ContactFormProps) {
         <output
           ref={successRef}
           tabIndex={-1}
-          className="flex flex-col items-center gap-3 py-5 text-center focus:outline-none"
+          className="flex flex-col items-center gap-2 pt-1 pb-2 text-center focus:outline-none"
         >
-          <motion.span
-            initial={animateIn ? { scale: 0.6, opacity: 0 } : false}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 420, damping: 22 }}
-            className="bg-primary-strong text-primary-foreground grid size-10 place-items-center rounded-full"
+          <motion.svg
+            aria-hidden
+            viewBox="0 0 48 44"
+            fill="currentColor"
+            className="text-ink h-9 w-10 overflow-visible"
+            initial={animateIn ? { clipPath: "inset(0 100% 0 0)" } : false}
+            animate={{ clipPath: "inset(0 0% 0 0)" }}
+            transition={{ duration: 0.48, ease: [0.3, 0.1, 0.55, 1], delay: 0.05 }}
           >
-            <RiCheckLine aria-hidden className="size-5" />
-          </motion.span>
+            <path
+              d="M2 23Q3 20 6 21L5 20C9 20 14 28 15.5 32
+                 Q21 22 27 16L26 18C32 10 41 3 45 2
+                 Q48 2 45 5L41 9Q46 6 43 9.5
+                 C34 17 29 24 23 33L19 40Q17 43 13 41
+                 C11 39 10 33 6 30L7 30Q0 25 2 23Z"
+            />
+          </motion.svg>
           <span className="text-muted-foreground text-lg leading-relaxed min-[540px]:text-xl">
             thanks, <span className="text-foreground font-semibold">{sent.name}</span>!
             <br />
@@ -193,7 +235,6 @@ export default function ContactForm({ onClose }: ContactFormProps) {
           noValidate={Boolean(onClose)}
           aria-busy={isSubmitting}
           onSubmit={handleSubmit}
-          variants={stagger}
           initial={animateIn ? "hidden" : false}
           animate="shown"
           className="space-y-5 text-left"
@@ -203,6 +244,9 @@ export default function ContactForm({ onClose }: ContactFormProps) {
             name="company_fax"
             tabIndex={-1}
             autoComplete="off"
+            data-bwignore
+            data-1p-ignore
+            data-lpignore="true"
             aria-hidden="true"
             className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
           />
@@ -217,12 +261,12 @@ export default function ContactForm({ onClose }: ContactFormProps) {
           {srError("message")}
 
           <motion.p
-            variants={rise}
+            variants={note}
             className="text-muted-foreground text-lg leading-[2.25] font-medium min-[540px]:text-xl"
           >
             <span className="min-[540px]:block">
-              hi daniel, i&apos;m{" "}
-              <span className="group/blank relative inline-block max-w-full">
+              <Words text="hi daniel, i'm" />{" "}
+              <motion.span variants={ink} className="group/blank relative inline-block max-w-full">
                 <input
                   id={`${id}-name`}
                   name="name"
@@ -240,11 +284,11 @@ export default function ContactForm({ onClose }: ContactFormProps) {
                   className={blank}
                 />
                 <Brush />
-              </span>
-              ,
+              </motion.span>
+              <motion.span variants={mark}>,</motion.span>
             </span>{" "}
-            reach me at{" "}
-            <span className="group/blank relative inline-block max-w-full">
+            <Words text="reach me at" />{" "}
+            <motion.span variants={ink} className="group/blank relative inline-block max-w-full">
               <input
                 id={`${id}-email`}
                 name="email"
@@ -260,11 +304,11 @@ export default function ContactForm({ onClose }: ContactFormProps) {
                 className={blank}
               />
               <Brush />
-            </span>
-            .
+            </motion.span>
+            <motion.span variants={mark}>.</motion.span>
           </motion.p>
 
-          <motion.div variants={rise}>
+          <motion.div variants={messageIn}>
             <label
               htmlFor={`${id}-message`}
               className="text-muted-foreground mb-2 block text-lg font-medium min-[540px]:text-xl"
@@ -276,7 +320,7 @@ export default function ContactForm({ onClose }: ContactFormProps) {
                 id={`${id}-message`}
                 name="message"
                 rows={3}
-                placeholder="an idea, an opportunity, or just saying hi…"
+                placeholder="an idea, an opportunity, or just saying hello…"
                 required
                 minLength={10}
                 maxLength={500}
@@ -299,7 +343,7 @@ export default function ContactForm({ onClose }: ContactFormProps) {
             </div>
           </motion.div>
 
-          <motion.div variants={rise} className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1">
+          <motion.div variants={footerIn} className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1">
             <p
               id={`${id}-notice`}
               aria-live="polite"
