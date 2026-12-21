@@ -7,7 +7,6 @@
     "On an 11-person team, I worked across the Expo app and the Convex backend: native navigation and theming, custom Clerk authentication, map search and voice discovery, interest onboarding, friend requests, moderation and account safety, App Store review requirements, and a server-side media serialization pass that removed redundant realtime subscriptions."
   ],
   "seoDescription": "Fomo is a cross-platform local events network built with Expo, Next.js, Convex, Clerk, and Mapbox for map-first discovery and social event sharing.",
-  "ogImg": "https://danielmamuza.com/work/fomo/og.jpg",
   "duration": { "start": "2026-02-03", "end": "2026-05-15" },
   "links": [
     {
@@ -37,7 +36,8 @@
     "src": "/work/fomo/card.mp4",
     "alt": "Fomo logo",
     "type": "video",
-    "poster": "/src/assets/work/fomo/poster.webp"
+    "poster": "/src/assets/work/fomo/poster.webp",
+    "posterTime": 4
   },
   "media": [
     {

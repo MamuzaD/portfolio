@@ -7,7 +7,6 @@
     "For this team project, I built the shared training framework and implemented the decision tree, random forest, logistic regression, and linear SVM pipelines. I also expanded audio feature extraction, added batch experiment tooling, and tightened evaluation with grouped cross-validation and file-level aggregation. The final comparison covered audio-only and metadata-assisted variants; the strongest lung-only model reached a 0.994 macro F1 score. When heart and lung sounds were mixed in one recording, the best macro F1 dropped to 0.42 for heart labels and 0.73 for lung labels."
   ],
   "seoDescription": "Machine-learning pipeline that extracts auscultation audio features and compares baseline classifiers for heart rhythm and lung disorder classification.",
-  "ogImg": "https://danielmamuza.com/work/auscult/card.webp",
   "duration": { "start": "2026-03-02", "end": "2026-05-13" },
   "links": [
     {

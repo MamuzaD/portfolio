@@ -11,7 +11,7 @@ import { getCollection } from "astro:content"
 const active = (await getCollection("work")).filter((project) => project.data.status !== "archived").sort(byRecency)
 ---
 
-<Layout title={texts.work.title} description={texts.work.description}>
+<Layout title={texts.work.title} description={texts.work.description} OGimg="/og/work.png">
   <main class="min-h-[calc(90vh)] pt-32 pb-16">
     <h1 class="sr-only">work</h1>
     <ProjectGallery>

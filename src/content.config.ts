@@ -40,7 +40,6 @@ const work = defineCollection({
       duration: durationSchema,
 
       seoDescription: z.string(),
-      ogImg: z.string(),
 
       // links
       links: z.array(linkSchema),
@@ -50,7 +49,10 @@ const work = defineCollection({
 
       // media
       banner: mediaSchema(image),
-      card: z.union([imageSchema(image), videoSchema.extend({ poster: image() })]),
+      card: z.union([
+        imageSchema(image),
+        videoSchema.extend({ poster: image(), posterTime: z.number().nonnegative().optional() }),
+      ]),
       media: z.array(mediaSchema(image)).optional(),
     }),
 })

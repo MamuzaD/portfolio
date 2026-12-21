@@ -11,6 +11,7 @@ const projectSchema = z.object({
       type: z.literal("video"),
       src: z.string().regex(/^\/work\/[\w-]+\/[\w.-]+\.mp4$/),
       poster: z.string().regex(/^\/src\/assets\/work\/[\w-]+\/poster\.webp$/),
+      posterTime: z.number().nonnegative().optional(),
     }),
   ]),
 })
@@ -25,6 +26,7 @@ for (const file of readdirSync("src/content/work")) {
     "-loglevel",
     "error",
     "-y",
+    ...(card.posterTime != null ? ["-ss", String(card.posterTime)] : []),
     "-i",
     `public${card.src}`,
     "-frames:v",

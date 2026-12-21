@@ -7,7 +7,6 @@
     "The website features an animated banner, created in Figma and animated with CSS, enhancing the overall visual appeal. The project aimed to improve the member and visitor experience with dynamic pages and a modern interface."
   ],
   "seoDescription": "Developed ACM UNLV's website with Next.js, shadcn/ui, and Tailwind CSS, featuring dynamic pages and an animated Figma-designed banner.",
-  "ogImg": "https://danielmamuza.com/work/acm/acm.jpg",
   "duration": { "start": "2024-07-28", "end": "2024-09-15" },
   "banner": { "src": "/public/work/acm/acm.jpg", "alt": "ACM Banner", "type": "image" },
   "card": { "src": "/public/work/acm/acm.jpg", "alt": "ACM Card", "type": "image" },

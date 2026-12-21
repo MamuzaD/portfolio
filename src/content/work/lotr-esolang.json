@@ -7,7 +7,6 @@
     "This project enhanced my understanding of language design and compiler construction while gaining hands-on experience with TypeScript's type system. I implemented a lexer for tokenization, an abstract syntax tree (AST) for structure, and a parser and evaluator to interpret and execute code."
   ],
   "seoDescription": "Lord of the Rings Esolang is an esoteric language interpreter built with TypeScript and Deno. It supports a REPL mode and transcribes '.lotr' files into executable code.",
-  "ogImg": "https://danielmamuza.com/work/lotr-esolang/lotr-esolang.webp",
   "duration": { "start": "2024-02-14T00:00:00Z" },
   "banner": { "src": "/public/work/lotr-esolang/lotr-esolang.webp", "alt": "Esolang Banner", "type": "image" },
   "card": { "src": "/public/work/lotr-esolang/lotr-esolang.webp", "alt": "Esolang Card", "type": "image" },

@@ -7,7 +7,6 @@
     "I built Lectr as a single Go binary with an interactive Bubble Tea interface and one configuration file. It includes guided setup, dry runs, course/date/recording filters, shell completions, themed terminal output, and a launchd watcher with status and diagnostics. The local-first design keeps audio private while using Apple silicon acceleration to make the workflow practical day to day."
   ],
   "seoDescription": "Lectr is a local-first macOS CLI that routes Apple Voice Memos by course and transcribes lectures privately with mlx-whisper.",
-  "ogImg": "https://danielmamuza.com/work/lectr/card.png",
   "duration": { "start": "2026-08-24", "end": "2026-09-22" },
   "links": [
     {

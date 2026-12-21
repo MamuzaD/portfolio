@@ -32,7 +32,7 @@ const isPhone = (media: Media): media is Extract<Media, { type: "video" }> & { f
   media.type === "video" && media.frame === "phone"
 ---
 
-<Layout title={project.title} description={project.seoDescription} OGimg={project.ogImg}>
+<Layout title={project.title} description={project.seoDescription} OGimg={`/og/work/${entry.id}.png`}>
   <main class="relative pt-24">
     <div class="w-full md:px-24">
       {/* back link */}
