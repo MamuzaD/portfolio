@@ -6,6 +6,11 @@ const texts = {
   },
   resume: {
     title: "Resume",
+    preview: {
+      role: "Software Engineer · Las Vegas, NV",
+      education: "B.S. Computer Science, UNLV",
+      focus: ["Full-Stack", "Systems", "UI Design"],
+    },
     description:
       "View and interact with Daniel's professional resume. Download the PDF, search through content, or explore his experience in software engineering and full-stack development.",
   },

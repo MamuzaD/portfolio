@@ -7,7 +7,6 @@
     "I also gained experience in integrating player stats and enemy AI behaviors. The project helped me sharpen my problem-solving skills, particularly when addressing animation-related physics issues."
   ],
   "seoDescription": "The Lonely Wizard is a 2D top-down rogue-like shooter game created with C# and Unity. It features engaging game mechanics, enemy AI, and a leveling system for a dynamic gameplay experience.",
-  "ogImg": "https://danielmamuza.com/work/the-lonely-wizard/card.jpg",
   "duration": { "start": "2024-01-10", "end": "2024-02-01" },
   "banner": {
     "src": "/src/assets/work/the-lonely-wizard/banner.jpg",

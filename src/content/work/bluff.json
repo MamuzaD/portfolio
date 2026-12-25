@@ -8,7 +8,6 @@
     "Built for RebelHacks with TanStack Start and Convex. TanStack Start powers the app UI, and Convex provides the real-time backend (queries/mutations, schema, and scheduled jobs) that runs daily round creation and reveal settlement."
   ],
   "seoDescription": "Bluff is a daily social betting game where friends post one photo and one claim, then vote: truth or bluff? Wager chips, reveal results, track stats, and climb the leaderboard.",
-  "ogImg": "https://danielmamuza.com/work/bluff/landing.jpg",
   "duration": { "start": "2026-02-22" },
   "links": [
     { "icon": "github", "name": "github", "url": "https://github.com/MamuzaD/bluff" },

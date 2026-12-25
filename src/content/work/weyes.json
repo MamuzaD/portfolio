@@ -7,7 +7,6 @@
     "After the data pipeline landed, I pushed to 6 AM to finish the frontend and backend integration. The result is an interactive D3.js graph powered by AI-assisted entity classification (Anthropic Claude) and real, web scraped congressional data."
   ],
   "seoDescription": "Interactive web app to search and visualize political–corporate networks. Explore financial connections between politicians and companies with an interactive D3.js graph.",
-  "ogImg": "https://github.com/user-attachments/assets/aafa8b9d-46a1-46a3-92b1-47d934c2d64c",
   "duration": { "start": "2025-10-29" },
   "links": [
     { "icon": "github", "name": "github", "url": "https://github.com/MamuzaD/cal-hacks" },

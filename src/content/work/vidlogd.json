@@ -7,7 +7,6 @@
     "The app integrates with the YouTube Data API to prefetch video details, allowing users to rate and review. It features a data view and analytics dashboard with statistics on video logs, ratings, rewatch percentages, and charts for trends and channel insights."
   ],
   "seoDescription": "Vidlogd is a terminal-based YouTube video logger built with Go. Features include video logging, ratings, reviews, data management, and an analytics dashboard with interactive charts and channel statistics.",
-  "ogImg": "https://danielmamuza.com/work/vidlogd/og.jpg",
   "duration": { "start": "2025-06-17" },
   "links": [
     { "icon": "github", "name": "github", "url": "https://github.com/MamuzaD/vidlogd" },
